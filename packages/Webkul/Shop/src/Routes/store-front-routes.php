@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Webkul\Shop\Http\Controllers\BookingProductController;
 use Webkul\Shop\Http\Controllers\CompareController;
 use Webkul\Shop\Http\Controllers\HomeController;
+use Webkul\Shop\Http\Controllers\SpotifyController;
 use Webkul\Shop\Http\Controllers\PageController;
 use Webkul\Shop\Http\Controllers\ProductController;
 use Webkul\Shop\Http\Controllers\ProductsCategoriesProxyController;
@@ -29,6 +30,13 @@ Route::fallback(ProductsCategoriesProxyController::class.'@index')
  */
 Route::get('/', [HomeController::class, 'index'])
     ->name('shop.home.index')
+    ->middleware('cache.response');
+
+/**
+ * Spotify-like interface.
+ */
+Route::get('spotify', [SpotifyController::class, 'index'])
+    ->name('shop.spotify.index')
     ->middleware('cache.response');
 
 Route::get('contact-us', [HomeController::class, 'contactUs'])
