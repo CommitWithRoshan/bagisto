@@ -31,6 +31,10 @@ Route::get('/', [HomeController::class, 'index'])
     ->name('shop.home.index')
     ->middleware('cache.response');
 
+Route::get('spotify', [HomeController::class, 'spotify'])
+    ->name('shop.home.spotify')
+    ->middleware('cache.response');
+
 Route::get('contact-us', [HomeController::class, 'contactUs'])
     ->name('shop.home.contact_us')
     ->middleware('cache.response');
