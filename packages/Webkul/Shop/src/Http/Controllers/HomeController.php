@@ -46,6 +46,20 @@ class HomeController extends Controller
     }
 
     /**
+     * Loads the spotify home page for the storefront.
+     *
+     * @return View
+     */
+    public function spotify()
+    {
+        $categories = $this->categoryRepository->getVisibleCategoryTree(core()->getCurrentChannel()->root_category_id);
+
+        $categories = CategoryTreeResource::collection($categories);
+
+        return view('shop::home.spotify', compact('categories'));
+    }
+
+    /**
      * Loads the home page for the storefront if something wrong.
      *
      * @return \Exception
