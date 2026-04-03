@@ -78,3 +78,10 @@ Route::controller(ProductController::class)->group(function () {
  */
 Route::get('booking-slots/{id}', [BookingProductController::class, 'index'])
     ->name('shop.booking-product.slots.index');
+
+/**
+ * Spotify-like interface
+ */
+Route::get('spotify', function () {
+    return view('shop::spotify.index');
+})->name('shop.spotify.index');
