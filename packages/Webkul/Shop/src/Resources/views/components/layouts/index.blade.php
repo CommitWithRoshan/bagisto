@@ -9,6 +9,7 @@
 <html
     lang="{{ app()->getLocale() }}"
     dir="{{ core()->getCurrentLocale()->direction }}"
+    class="h-full"
 >
     <head>
 
@@ -80,6 +81,17 @@
 
         <style>
             {!! core()->getConfigData('general.content.custom_scripts.custom_css') !!}
+
+            /* Custom scrollbar for Spotify look */
+            .journal-scroll::-webkit-scrollbar {
+                width: 12px;
+            }
+            .journal-scroll::-webkit-scrollbar-thumb {
+                background-color: rgba(255, 255, 255, 0.3);
+            }
+            .journal-scroll::-webkit-scrollbar-thumb:hover {
+                background-color: rgba(255, 255, 255, 0.5);
+            }
         </style>
 
         @if(core()->getConfigData('general.content.speculation_rules.enabled'))
@@ -92,7 +104,7 @@
 
     </head>
 
-    <body>
+    <body class="h-full bg-spotify-black overflow-hidden">
         {!! view_render_event('bagisto.shop.layout.body.before') !!}
 
         <a
@@ -102,40 +114,46 @@
             Skip to main content
         </a>
 
-        <!-- Built With Bagisto -->
-        <div id="app">
+        <div id="app" class="h-full flex flex-col p-2 gap-2">
             <!-- Flash Message Blade Component -->
             <x-shop::flash-group />
 
             <!-- Confirm Modal Blade Component -->
             <x-shop::modal.confirm />
 
-            <!-- Page Header Blade Component -->
-            @if ($hasHeader)
-                <x-shop::layouts.header />
-            @endif
+            <div class="flex-1 flex gap-2 min-h-0">
+                <!-- Sidebar -->
+                <x-shop::layouts.sidebar />
 
-            @if(
-                core()->getConfigData('general.gdpr.settings.enabled')
-                && core()->getConfigData('general.gdpr.cookie.enabled')
-            )
-                <x-shop::layouts.cookie />
-            @endif
+                <!-- Main Content Area -->
+                <div class="flex-1 flex flex-col bg-spotify-surface rounded-lg overflow-hidden relative">
+                    <!-- Page Header Blade Component -->
+                    @if ($hasHeader)
+                        <x-shop::layouts.header />
+                    @endif
 
-            {!! view_render_event('bagisto.shop.layout.content.before') !!}
+                    @if(
+                        core()->getConfigData('general.gdpr.settings.enabled')
+                        && core()->getConfigData('general.gdpr.cookie.enabled')
+                    )
+                        <x-shop::layouts.cookie />
+                    @endif
 
-            <!-- Page Content Blade Component -->
-            <main id="main" class="bg-white">
-                {{ $slot }}
-            </main>
+                    {!! view_render_event('bagisto.shop.layout.content.before') !!}
 
-            {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                    <!-- Page Content -->
+                    <main id="main" class="flex-1 overflow-y-auto journal-scroll">
+                        {{ $slot }}
 
+                        <!-- Page Services Blade Component -->
+                        @if ($hasFeature)
+                            <x-shop::layouts.services />
+                        @endif
+                    </main>
 
-            <!-- Page Services Blade Component -->
-            @if ($hasFeature)
-                <x-shop::layouts.services />
-            @endif
+                    {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                </div>
+            </div>
 
             <!-- Page Footer Blade Component -->
             @if ($hasFooter)
@@ -149,12 +167,6 @@
 
         {!! view_render_event('bagisto.shop.layout.vue-app-mount.before') !!}
         <script>
-            /**
-             * Load event, the purpose of using the event is to mount the application
-             * after all of our `Vue` components which is present in blade file have
-             * been registered in the app. No matter what `app.mount()` should be
-             * called in the last.
-             */
             window.addEventListener("load", function (event) {
                 app.mount("#app");
             });
