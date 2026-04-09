@@ -15,48 +15,60 @@
         id="v-categories-carousel-template"
     >
         <div
-            class="container mt-14 max-lg:px-8 max-md:mt-7 max-md:!px-0 max-sm:mt-5"
+            class="mt-10 max-lg:px-8 max-md:mt-7 max-md:!px-0 max-sm:mt-5"
             v-if="! isLoading && categories?.length"
         >
+            <div class="flex justify-between items-end mb-6">
+                <h2 class="text-white font-bold text-2xl hover:underline cursor-pointer">
+                    Explore Categories
+                </h2>
+            </div>
+
             <div class="relative">
                 <div
                     ref="swiperContainer"
-                    class="scrollbar-hide flex gap-10 overflow-auto scroll-smooth max-lg:gap-4"
+                    class="scrollbar-hide flex gap-6 overflow-x-hidden scroll-smooth"
                 >
                     <div
-                        class="grid min-w-[120px] max-w-[120px] grid-cols-1 justify-items-center gap-4 font-medium max-md:min-w-20 max-md:max-w-20 max-md:gap-2.5 max-md:first:ml-4 max-sm:min-w-[60px] max-sm:max-w-[60px] max-sm:gap-1.5"
+                        class="group min-w-[200px] max-w-[200px] bg-spotify-surface p-4 rounded-lg hover:bg-spotify-hover transition-all duration-300 cursor-pointer relative"
                         v-for="category in categories"
                     >
                         <a
                             :href="category.slug"
-                            class="h-[110px] w-[110px] rounded-full bg-zinc-100 max-md:h-20 max-md:w-20 max-sm:h-[60px] max-sm:w-[60px]"
+                            class="block aspect-square mb-4 overflow-hidden rounded-md shadow-lg"
                             :aria-label="category.name"
                         >
                             <x-shop::media.images.lazy
                                 ::src="category.logo?.small_image_url || fallback"
                                 ::srcset="`
-                                    ${(category.logo?.small_image_url || fallback)} 60w,
-                                    ${(category.logo?.medium_image_url || fallback)} 110w,
-                                    ${(category.logo?.large_image_url || fallback)} 300w
+                                    ${(category.logo?.small_image_url || fallback)} 150w,
+                                    ${(category.logo?.medium_image_url || fallback)} 300w
                                 `"
-                                sizes="(max-width: 640px) 60px, 110px"
-                                width="110"
-                                height="110"
-                                class="w-full rounded-full max-sm:h-[60px] max-sm:w-[60px]"
+                                sizes="200px"
+                                width="200"
+                                height="200"
+                                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 ::alt="category.name"
                             />
                         </a>
 
                         <a
                             :href="category.slug"
-                            class=""
+                            class="block"
                         >
                             <p
-                                class="text-center text-lg text-black max-md:text-base max-md:font-normal max-sm:text-sm"
+                                class="text-white font-bold text-base truncate"
                                 v-text="category.name"
                             >
                             </p>
                         </a>
+
+                        <!-- Play Button Overlay -->
+                        <div class="absolute bottom-16 right-6 translate-y-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                             <div class="bg-spotify-green text-black rounded-full p-4 shadow-xl hover:scale-105 transition-transform">
+                                <span class="icon-arrow-right text-2xl"></span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
