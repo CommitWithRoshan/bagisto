@@ -28,14 +28,15 @@
     @endif
 @endpush
 
-<x-shop::layouts>
+<x-shop::layouts :has-feature="false">
     <!-- Page Title -->
     <x-slot:title>
         {{  $channel->home_seo['meta_title'] ?? '' }}
     </x-slot>
 
-    <!-- Loop over the theme customization -->
-    @foreach ($customizations as $customization)
+    <div class="p-8 bg-gradient-to-b from-spotify-hover to-spotify-surface min-h-full">
+        <!-- Loop over the theme customization -->
+        @foreach ($customizations as $customization)
         @php ($data = $customization->options) @endphp
 
         <!-- Static content -->
@@ -85,5 +86,6 @@
 
                 @break
         @endswitch
-    @endforeach
+        @endforeach
+    </div>
 </x-shop::layouts>
