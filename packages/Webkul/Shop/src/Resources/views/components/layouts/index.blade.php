@@ -8,7 +8,7 @@
 
 <html
     lang="{{ app()->getLocale() }}"
-    dir="{{ core()->getCurrentLocale()->direction }}"
+    dir="{{ core()->getCurrentLocale()?->direction ?? 'ltr' }}"
 >
     <head>
 
@@ -49,7 +49,7 @@
         <link
             rel="icon"
             sizes="16x16"
-            href="{{ core()->getCurrentChannel()->favicon_url ?? bagisto_asset('images/favicon.ico') }}"
+            href="{{ core()->getCurrentChannel()?->favicon_url ?? bagisto_asset('images/favicon.ico') }}"
         />
 
         @bagistoVite(['src/Resources/assets/css/app.css', 'src/Resources/assets/js/app.js'])
@@ -92,7 +92,7 @@
 
     </head>
 
-    <body>
+    <body class="bg-spotify-black antialiased">
         {!! view_render_event('bagisto.shop.layout.body.before') !!}
 
         <a
@@ -103,17 +103,12 @@
         </a>
 
         <!-- Built With Bagisto -->
-        <div id="app">
+        <div id="app" class="flex h-screen flex-col overflow-hidden bg-spotify-black">
             <!-- Flash Message Blade Component -->
             <x-shop::flash-group />
 
             <!-- Confirm Modal Blade Component -->
             <x-shop::modal.confirm />
-
-            <!-- Page Header Blade Component -->
-            @if ($hasHeader)
-                <x-shop::layouts.header />
-            @endif
 
             @if(
                 core()->getConfigData('general.gdpr.settings.enabled')
@@ -122,22 +117,37 @@
                 <x-shop::layouts.cookie />
             @endif
 
-            {!! view_render_event('bagisto.shop.layout.content.before') !!}
+            <!-- Main Content Grid -->
+            <div class="flex flex-1 overflow-hidden p-2 gap-2">
+                <!-- Sidebar -->
+                <x-shop::layouts.sidebar />
 
-            <!-- Page Content Blade Component -->
-            <main id="main" class="bg-white">
-                {{ $slot }}
-            </main>
+                <!-- Main Section -->
+                <div class="flex flex-1 flex-col overflow-hidden rounded-lg bg-spotify-surface relative">
+                    <!-- Page Header Blade Component -->
+                    @if ($hasHeader)
+                        <x-shop::layouts.header />
+                    @endif
 
-            {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                    <div id="main-content" class="flex-1 overflow-y-auto spotify-scroll">
+                        {!! view_render_event('bagisto.shop.layout.content.before') !!}
 
+                        <!-- Page Content Blade Component -->
+                        <main id="main">
+                            {{ $slot }}
 
-            <!-- Page Services Blade Component -->
-            @if ($hasFeature)
-                <x-shop::layouts.services />
-            @endif
+                            <!-- Page Services Blade Component -->
+                            @if ($hasFeature)
+                                <x-shop::layouts.services />
+                            @endif
+                        </main>
 
-            <!-- Page Footer Blade Component -->
+                        {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Footer Blade Component (Playback Bar) -->
             @if ($hasFooter)
                 <x-shop::layouts.footer />
             @endif
