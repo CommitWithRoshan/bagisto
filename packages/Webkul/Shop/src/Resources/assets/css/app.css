@@ -448,6 +448,16 @@ img.lazy {
         background-size: 1250px 100%;
     }
 
+    .dark-shimmer {
+        animation-duration: 2.2s;
+        animation-fill-mode: forwards;
+        animation-iteration-count: infinite;
+        animation-name: skeleton;
+        animation-timing-function: linear;
+        background: linear-gradient(to right, #181818 8%, #282828 18%, #181818 33%);
+        background-size: 1250px 100%;
+    }
+
     @keyframes skeleton {
         0% {
             background-position: -1250px 0;
@@ -456,6 +466,26 @@ img.lazy {
         100% {
             background-position: 1250px 0;
         }
+    }
+
+    .spotify-scroll::-webkit-scrollbar {
+        width: 12px;
+    }
+
+    .spotify-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .spotify-scroll::-webkit-scrollbar-thumb {
+        background: #5a5a5a;
+        border: 3px solid transparent;
+        background-clip: content-box;
+    }
+
+    .spotify-scroll::-webkit-scrollbar-thumb:hover {
+        background: #b3b3b3;
+        border: 3px solid transparent;
+        background-clip: content-box;
     }
 
     @keyframes on-fade {
