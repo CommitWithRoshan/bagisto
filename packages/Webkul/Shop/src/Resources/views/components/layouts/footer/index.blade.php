@@ -1,154 +1,50 @@
 {!! view_render_event('bagisto.shop.layout.footer.before') !!}
 
-<!--
-    The category repository is injected directly here because there is no way
-    to retrieve it from the view composer, as this is an anonymous component.
--->
-@inject('themeCustomizationRepository', 'Webkul\Theme\Repositories\ThemeCustomizationRepository')
-
-<!--
-    This code needs to be refactored to reduce the amount of PHP in the Blade
-    template as much as possible.
--->
-@php
-    $channel = core()->getCurrentChannel();
-
-    $customization = $themeCustomizationRepository->findOneWhere([
-        'type'       => 'footer_links',
-        'status'     => 1,
-        'theme_code' => $channel->theme,
-        'channel_id' => $channel->id,
-    ]);
-@endphp
-
-<footer class="mt-9 bg-lightOrange max-sm:mt-10">
-    <div class="flex justify-between gap-x-6 gap-y-8 p-[60px] max-1060:flex-col-reverse max-md:gap-5 max-md:p-8 max-sm:px-4 max-sm:py-5">
-        <!-- For Desktop View -->
-        <div
-            class="flex flex-wrap items-start gap-24 max-1180:gap-6 max-1060:hidden"
-            v-pre
-        >
-            @if ($customization?->options)
-                @foreach ($customization->options as $footerLinkSection)
-                    <ul class="grid gap-5 text-sm">
-                        @php
-                            usort($footerLinkSection, function ($a, $b) {
-                                return $a['sort_order'] - $b['sort_order'];
-                            });
-                        @endphp
-
-                        @foreach ($footerLinkSection as $link)
-                            <li>
-                                <a href="{{ $link['url'] }}">
-                                    {{ $link['title'] }}
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endforeach
-            @endif
+<footer class="h-24 bg-black border-t border-white/5 flex items-center px-4 z-20 max-md:h-auto max-md:py-4 max-md:flex-col max-md:gap-4">
+    <!-- Playback Info (Product Info) -->
+    <div class="flex items-center w-1/3 max-md:w-full">
+        <div class="w-14 h-14 bg-spotify-card rounded overflow-hidden mr-4">
+            <span class="icon-product text-3xl text-spotify-text-gray flex items-center justify-center h-full"></span>
         </div>
-
-        <!-- For Mobile view -->
-        <x-shop::accordion
-            :is-active="false"
-            class="hidden !w-full rounded-xl !border-2 !border-[#e9decc] max-1060:block max-sm:rounded-lg"
-        >
-            <x-slot:header class="rounded-t-lg bg-[#F1EADF] font-medium max-md:p-2.5 max-sm:px-3 max-sm:py-2 max-sm:text-sm">
-                @lang('shop::app.components.layouts.footer.footer-content')
-            </x-slot>
-
-            <x-slot:content class="flex justify-between !bg-transparent !p-4">
-                @if ($customization?->options)
-                    @foreach ($customization->options as $footerLinkSection)
-                        <ul
-                            class="grid gap-5 text-sm"
-                            v-pre
-                        >
-                            @php
-                                usort($footerLinkSection, function ($a, $b) {
-                                    return $a['sort_order'] - $b['sort_order'];
-                                });
-                            @endphp
-
-                            @foreach ($footerLinkSection as $link)
-                                <li>
-                                    <a
-                                        href="{{ $link['url'] }}"
-                                        class="text-sm font-medium max-sm:text-xs"
-                                    >
-                                        {{ $link['title'] }}
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endforeach
-                @endif
-            </x-slot>
-        </x-shop::accordion>
-
-        {!! view_render_event('bagisto.shop.layout.footer.newsletter_subscription.before') !!}
-
-        <!-- News Letter subscription -->
-        @if (core()->getConfigData('customer.settings.newsletter.subscription'))
-            <div class="grid gap-2.5">
-                <p
-                    class="max-w-[288px] text-3xl italic leading-[45px] text-navyBlue max-md:text-2xl max-sm:text-lg"
-                    role="heading"
-                    aria-level="2"
-                >
-                    @lang('shop::app.components.layouts.footer.newsletter-text')
-                </p>
-
-                <p class="text-xs">
-                    @lang('shop::app.components.layouts.footer.subscribe-stay-touch')
-                </p>
-
-                <div>
-                    <x-shop::form
-                        :action="route('shop.subscription.store')"
-                        class="mt-2.5 rounded max-sm:mt-0"
-                    >
-                        <div class="relative w-full">
-                            <x-shop::form.control-group.control
-                                type="email"
-                                class="block w-[420px] max-w-full rounded-xl border-2 border-[#e9decc] bg-[#F1EADF] px-5 py-4 text-base max-1060:w-full max-md:p-3.5 max-sm:mb-0 max-sm:rounded-lg max-sm:border-2 max-sm:p-2 max-sm:text-sm"
-                                name="email"
-                                rules="required|email"
-                                label="Email"
-                                :aria-label="trans('shop::app.components.layouts.footer.email')"
-                                placeholder="email@example.com"
-                            />
-    
-                            <x-shop::form.control-group.error control-name="email" />
-    
-                            <button
-                                type="submit"
-                                class="absolute top-1.5 flex w-max items-center rounded-xl bg-white px-7 py-2.5 font-medium hover:bg-zinc-100 ltr:right-2 rtl:left-2 max-md:top-1 max-md:px-5 max-md:text-xs max-sm:mt-0 max-sm:rounded-lg max-sm:px-4 max-sm:py-2"
-                            >
-                                @lang('shop::app.components.layouts.footer.subscribe')
-                            </button>
-                        </div>
-                    </x-shop::form>
-                </div>
-            </div>
-        @endif
-
-        {!! view_render_event('bagisto.shop.layout.footer.newsletter_subscription.after') !!}
+        <div class="flex flex-col">
+            <span class="text-white text-sm font-bold hover:underline cursor-pointer">Enjoy Shopping</span>
+            <span class="text-spotify-text-gray text-xs hover:underline cursor-pointer">Bagisto Spotify Edition</span>
+        </div>
+        <button class="ml-4 text-spotify-text-gray hover:text-white transition-colors">
+            <span class="icon-heart text-xl"></span>
+        </button>
     </div>
 
-    <div class="flex justify-between bg-[#F1EADF] px-[60px] py-3.5 max-md:justify-center max-sm:px-5">
-        {!! view_render_event('bagisto.shop.layout.footer.footer_text.before') !!}
+    <!-- Playback Controls (Main Call to Action) -->
+    <div class="flex flex-col items-center w-1/3 max-md:w-full">
+        <div class="flex items-center gap-6 mb-2 text-spotify-text-gray">
+            <span class="icon-compare text-xl hover:text-white cursor-pointer transition-colors"></span>
+            <span class="icon-arrow-left-stylish text-2xl hover:text-white cursor-pointer transition-colors"></span>
+            <button class="bg-white text-black p-2 rounded-full hover:scale-105 transition-transform">
+                <span class="icon-tick text-2xl"></span>
+            </button>
+            <span class="icon-arrow-right-stylish text-2xl hover:text-white cursor-pointer transition-colors"></span>
+            <span class="icon-sort text-xl hover:text-white cursor-pointer transition-colors"></span>
+        </div>
+        <div class="w-full flex items-center gap-2">
+            <span class="text-[10px] text-spotify-text-gray">0:00</span>
+            <div class="flex-1 h-1 bg-white/20 rounded-full relative group cursor-pointer">
+                <div class="absolute left-0 top-0 h-full w-1/3 bg-white group-hover:bg-spotify-green rounded-full"></div>
+            </div>
+            <span class="text-[10px] text-spotify-text-gray">9:99</span>
+        </div>
+    </div>
 
-        <p class="text-sm text-zinc-600 max-md:text-center">
-            @if (core()->getConfigData('general.content.footer.copyright_content'))
-                {!! core()->getConfigData('general.content.footer.copyright_content') !!}
-            @else
-                @lang('shop::app.components.layouts.footer.footer-text', ['current_year'=> date('Y') ])
-            @endif
-        </p>
-
-        {!! view_render_event('bagisto.shop.layout.footer.footer_text.after') !!}
+    <!-- Volume / Device Controls -->
+    <div class="flex items-center justify-end w-1/3 gap-3 max-md:w-full max-md:justify-center">
+        <span class="icon-listing text-xl text-spotify-text-gray hover:text-white cursor-pointer"></span>
+        <span class="icon-support text-xl text-spotify-text-gray hover:text-white cursor-pointer"></span>
+        <div class="flex items-center gap-2 group">
+            <span class="icon-eye text-xl text-spotify-text-gray hover:text-white cursor-pointer"></span>
+            <div class="w-24 h-1 bg-white/20 rounded-full relative cursor-pointer">
+                <div class="absolute left-0 top-0 h-full w-1/2 bg-white group-hover:bg-spotify-green rounded-full"></div>
+            </div>
+        </div>
     </div>
 </footer>
 
