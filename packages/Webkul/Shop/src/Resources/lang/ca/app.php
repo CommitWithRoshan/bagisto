@@ -546,6 +546,8 @@ return [
 
         'layouts' => [
             'header' => [
+                'home' => 'Home',
+                'search' => 'Search',
                 'desktop' => [
                     'top' => [
                         'default-locale' => 'Idioma predeterminat',
