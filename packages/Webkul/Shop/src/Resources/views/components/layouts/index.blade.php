@@ -8,7 +8,8 @@
 
 <html
     lang="{{ app()->getLocale() }}"
-    dir="{{ core()->getCurrentLocale()->direction }}"
+    dir="{{ core()->getCurrentLocale()?->direction }}"
+    class="dark"
 >
     <head>
 
@@ -92,7 +93,7 @@
 
     </head>
 
-    <body>
+    <body class="bg-spotify-black antialiased">
         {!! view_render_event('bagisto.shop.layout.body.before') !!}
 
         <a
@@ -103,41 +104,53 @@
         </a>
 
         <!-- Built With Bagisto -->
-        <div id="app">
+        <div id="app" class="flex flex-col h-screen overflow-hidden">
             <!-- Flash Message Blade Component -->
             <x-shop::flash-group />
 
             <!-- Confirm Modal Blade Component -->
             <x-shop::modal.confirm />
 
-            <!-- Page Header Blade Component -->
-            @if ($hasHeader)
-                <x-shop::layouts.header />
-            @endif
+            <div class="flex flex-1 overflow-hidden p-2 gap-2 max-md:p-0 max-md:gap-0">
+                <!-- Sidebar Component -->
+                <x-shop::layouts.sidebar />
 
-            @if(
-                core()->getConfigData('general.gdpr.settings.enabled')
-                && core()->getConfigData('general.gdpr.cookie.enabled')
-            )
-                <x-shop::layouts.cookie />
-            @endif
+                <!-- Main Content -->
+                <div class="flex flex-col flex-1 min-w-0 bg-spotify-surface rounded-lg overflow-hidden relative max-md:rounded-none">
+                    <!-- Page Header Blade Component -->
+                    @if ($hasHeader)
+                        <x-shop::layouts.header />
+                    @endif
 
-            {!! view_render_event('bagisto.shop.layout.content.before') !!}
+                    @if(
+                        core()->getConfigData('general.gdpr.settings.enabled')
+                        && core()->getConfigData('general.gdpr.cookie.enabled')
+                    )
+                        <x-shop::layouts.cookie />
+                    @endif
 
-            <!-- Page Content Blade Component -->
-            <main id="main" class="bg-white">
-                {{ $slot }}
-            </main>
+                    {!! view_render_event('bagisto.shop.layout.content.before') !!}
 
-            {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                    <!-- Page Content -->
+                    <main id="main" class="flex-1 overflow-y-auto spotify-scroll">
+                        {{ $slot }}
 
+                        <!-- Traditional Footer Content -->
+                        @if ($hasFooter)
+                            <x-shop::layouts.footer.content />
+                        @endif
+                    </main>
+
+                    {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                </div>
+            </div>
 
             <!-- Page Services Blade Component -->
             @if ($hasFeature)
-                <x-shop::layouts.services />
+                {{-- <x-shop::layouts.services /> --}}
             @endif
 
-            <!-- Page Footer Blade Component -->
+            <!-- Persistent Playback Bar -->
             @if ($hasFooter)
                 <x-shop::layouts.footer />
             @endif
