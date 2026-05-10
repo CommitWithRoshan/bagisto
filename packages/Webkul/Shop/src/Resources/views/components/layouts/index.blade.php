@@ -103,41 +103,52 @@
         </a>
 
         <!-- Built With Bagisto -->
-        <div id="app">
+        <div id="app" class="flex flex-col h-screen overflow-hidden bg-spotify-black text-white">
             <!-- Flash Message Blade Component -->
             <x-shop::flash-group />
 
             <!-- Confirm Modal Blade Component -->
             <x-shop::modal.confirm />
 
-            <!-- Page Header Blade Component -->
-            @if ($hasHeader)
-                <x-shop::layouts.header />
-            @endif
+            <div class="flex flex-1 overflow-hidden">
+                <!-- Spotify Sidebar -->
+                <x-shop::layouts.sidebar />
 
-            @if(
-                core()->getConfigData('general.gdpr.settings.enabled')
-                && core()->getConfigData('general.gdpr.cookie.enabled')
-            )
-                <x-shop::layouts.cookie />
-            @endif
+                <div class="flex flex-col flex-1 relative overflow-hidden bg-spotify-surface md:rounded-lg md:my-2 md:mr-2">
+                    <!-- Page Header Blade Component -->
+                    @if ($hasHeader)
+                        <x-shop::layouts.header />
+                    @endif
 
-            {!! view_render_event('bagisto.shop.layout.content.before') !!}
+                    @if(
+                        core()->getConfigData('general.gdpr.settings.enabled')
+                        && core()->getConfigData('general.gdpr.cookie.enabled')
+                    )
+                        <x-shop::layouts.cookie />
+                    @endif
 
-            <!-- Page Content Blade Component -->
-            <main id="main" class="bg-white">
-                {{ $slot }}
-            </main>
+                    {!! view_render_event('bagisto.shop.layout.content.before') !!}
 
-            {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                    <!-- Page Content Blade Component -->
+                    <main id="main" class="flex-1 overflow-y-auto spotify-scroll">
+                        {{ $slot }}
 
+                        <!-- Page Services Blade Component -->
+                        @if ($hasFeature)
+                            <x-shop::layouts.services />
+                        @endif
 
-            <!-- Page Services Blade Component -->
-            @if ($hasFeature)
-                <x-shop::layouts.services />
-            @endif
+                        <!-- Traditional Footer content moved here if needed, or kept as playback bar -->
+                        @if ($hasFooter)
+                             <x-shop::layouts.footer.content />
+                        @endif
+                    </main>
 
-            <!-- Page Footer Blade Component -->
+                    {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                </div>
+            </div>
+
+            <!-- Page Footer Blade Component (Playback Bar) -->
             @if ($hasFooter)
                 <x-shop::layouts.footer />
             @endif
