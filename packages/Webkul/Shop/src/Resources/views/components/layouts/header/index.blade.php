@@ -1,12 +1,12 @@
 {!! view_render_event('bagisto.shop.layout.header.before') !!}
 
 @if(core()->getCurrentChannel()->locales()->count() > 1 || core()->getCurrentChannel()->currencies()->count() > 1 )
-    <div class="max-lg:hidden">
+    <div class="max-lg:hidden px-[60px] py-2 bg-spotify-surface">
         <x-shop::layouts.header.desktop.top />
     </div>
 @endif
 
-<header class="shadow-gray sticky top-0 z-10 bg-white shadow-sm max-lg:shadow-none">
+<header class="sticky top-0 z-10 bg-spotify-surface/80 backdrop-blur-md max-lg:bg-white max-lg:shadow-sm">
     <v-header-switcher>
         <!-- Desktop Header Shimmer -->
         <div class="flex flex-wrap max-lg:hidden">
