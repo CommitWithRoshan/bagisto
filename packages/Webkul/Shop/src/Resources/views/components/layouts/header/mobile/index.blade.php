@@ -8,7 +8,7 @@
     $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlist_option');
 @endphp
 
-<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 shadow-sm lg:hidden">
+<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 lg:hidden bg-spotify-surface/80 backdrop-blur-md">
     <div class="flex items-center justify-between w-full">
         <!-- Left Navigation -->
         <div class="flex items-center gap-x-1.5">
@@ -45,6 +45,7 @@
                 @if($showCompare)
                     <a
                         href="{{ route('shop.compare.index') }}"
+                        class="text-spotify-text-gray hover:text-white"
                         aria-label="@lang('shop::app.components.layouts.header.mobile.compare')"
                     >
                         <span class="text-2xl cursor-pointer icon-compare"></span>
@@ -63,25 +64,25 @@
 
                 <!-- For Large screens -->
                 <div class="max-md:hidden">
-                    <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()->direction === 'ltr' ? 'right' : 'left' }}">
+                    <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()?->direction === 'ltr' ? 'right' : 'left' }}">
                         <x-slot:toggle>
-                            <span class="text-2xl cursor-pointer icon-users"></span>
+                            <span class="text-2xl cursor-pointer icon-users text-spotify-text-gray hover:text-white"></span>
                             </x-slot>
 
                             <!-- Guest Dropdown -->
                             @guest('customer')
-                                <x-slot:content>
+                                <x-slot:content class="!bg-spotify-card !border-spotify-hover">
                                     <div class="grid gap-2.5">
-                                        <p class="text-xl font-dmserif">
+                                        <p class="text-xl font-dmserif text-white">
                                             @lang('shop::app.components.layouts.header.mobile.welcome-guest')
                                         </p>
 
-                                        <p class="text-sm">
+                                        <p class="text-sm text-spotify-text-gray">
                                             @lang('shop::app.components.layouts.header.mobile.dropdown-text')
                                         </p>
                                     </div>
 
-                                    <p class="w-full mt-3 border border-zinc-200"></p>
+                                    <p class="w-full mt-3 border border-spotify-hover"></p>
 
                                     {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.customers_action.before') !!}
 
@@ -90,14 +91,14 @@
 
                                     <a
                                         href="{{ route('shop.customer.session.create') }}"
-                                        class="block py-4 m-0 mx-auto text-base font-medium text-center text-white cursor-pointer w-max rounded-2xl bg-navyBlue px-7 ltr:ml-0 rtl:mr-0"
+                                        class="block py-4 m-0 mx-auto text-base font-medium text-center text-black cursor-pointer w-max rounded-full bg-white px-7 ltr:ml-0 rtl:mr-0"
                                     >
                                             @lang('shop::app.components.layouts.header.mobile.sign-in')
                                         </a>
 
                                     <a
                                         href="{{ route('shop.customers.register.index') }}"
-                                        class="m-0 mx-auto block w-max cursor-pointer rounded-2xl border-2 border-navyBlue bg-white px-7 py-3.5 text-center text-base font-medium text-navyBlue ltr:ml-0 rtl:mr-0"
+                                        class="m-0 mx-auto block w-max cursor-pointer rounded-full border-2 border-white bg-transparent px-7 py-3.5 text-center text-base font-medium text-white ltr:ml-0 rtl:mr-0"
                                     >
                                             @lang('shop::app.components.layouts.header.mobile.sign-up')
                                         </a>
@@ -111,32 +112,32 @@
 
                                 <!-- Customers Dropdown -->
                                 @auth('customer')
-                                    <x-slot:content class="!p-0">
+                                    <x-slot:content class="!p-0 !bg-spotify-card !border-spotify-hover">
                                         <div class="grid gap-2.5 p-5 pb-0">
-                                            <p class="text-xl font-dmserif" v-pre>
+                                            <p class="text-xl font-dmserif text-white" v-pre>
                                         @lang('shop::app.components.layouts.header.mobile.welcome')’
                                                 {{ auth()->guard('customer')->user()->first_name }}
                                             </p>
 
-                                            <p class="text-sm">
+                                            <p class="text-sm text-spotify-text-gray">
                                                 @lang('shop::app.components.layouts.header.mobile.dropdown-text')
                                             </p>
                                         </div>
 
-                                        <p class="w-full mt-3 border border-zinc-200"></p>
+                                        <p class="w-full mt-3 border border-spotify-hover"></p>
 
                                         <div class="mt-2.5 grid gap-1 pb-2.5">
                                             {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.profile_dropdown.links.before') !!}
 
                                     <a
-                                        class="px-5 py-2 text-base cursor-pointer"
+                                        class="px-5 py-2 text-base cursor-pointer text-white hover:bg-spotify-hover"
                                         href="{{ route('shop.customers.account.profile.index') }}"
                                     >
                                                 @lang('shop::app.components.layouts.header.mobile.profile')
                                             </a>
 
                                     <a
-                                        class="px-5 py-2 text-base cursor-pointer"
+                                        class="px-5 py-2 text-base cursor-pointer text-white hover:bg-spotify-hover"
                                         href="{{ route('shop.customers.account.orders.index') }}"
                                     >
                                                 @lang('shop::app.components.layouts.header.mobile.orders')
@@ -144,7 +145,7 @@
 
                                             @if ($showWishlist)
                                         <a
-                                            class="px-5 py-2 text-base cursor-pointer"
+                                            class="px-5 py-2 text-base cursor-pointer text-white hover:bg-spotify-hover"
                                             href="{{ route('shop.customers.account.wishlist.index') }}"
                                         >
                                                     @lang('shop::app.components.layouts.header.mobile.wishlist')
@@ -160,7 +161,7 @@
                                         />
 
                                         <a
-                                            class="px-5 py-2 text-base cursor-pointer"
+                                            class="px-5 py-2 text-base cursor-pointer text-white hover:bg-spotify-hover"
                                                     href="{{ route('shop.customer.session.destroy') }}"
                                             onclick="event.preventDefault(); document.getElementById('customerLogout').submit();"
                                         >
@@ -181,6 +182,7 @@
                         <a
                             href="{{ route('shop.customer.session.create') }}"
                             aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
+                            class="text-spotify-text-gray hover:text-white"
                         >
                             <span class="text-2xl cursor-pointer icon-users"></span>
                         </a>
@@ -191,6 +193,7 @@
                         <a
                             href="{{ route('shop.customers.account.index') }}"
                             aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
+                            class="text-spotify-text-gray hover:text-white"
                         >
                             <span class="text-2xl cursor-pointer icon-users"></span>
                         </a>
@@ -212,11 +215,11 @@
         </label>
 
         <div class="relative w-full">
-            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3"></div>
+            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3 text-spotify-text-gray"></div>
 
             <input
                 type="text"
-                class="block w-full rounded-xl border border-['#E3E3E3'] px-11 py-3.5 text-sm font-medium text-gray-900 max-md:rounded-lg max-md:px-10 max-md:py-3 max-md:font-normal max-sm:text-xs"
+                class="block w-full rounded-full border border-transparent bg-spotify-hover px-11 py-3.5 text-sm font-medium text-white max-md:px-10 max-md:py-3 max-md:font-normal max-sm:text-xs focus:ring-2 focus:ring-white outline-none"
                 name="query"
                 value="{{ request('query') }}"
                 placeholder="@lang('shop::app.components.layouts.header.mobile.search-text')"
@@ -240,7 +243,7 @@
                 @close="onDrawerClose"
             >
                 <x-slot:toggle>
-                    <span class="text-2xl cursor-pointer icon-hamburger"></span>
+                    <span class="text-2xl cursor-pointer icon-hamburger text-spotify-text-gray hover:text-white"></span>
                 </x-slot>
 
                 <x-slot:header>
@@ -256,10 +259,10 @@
                     </div>
                 </x-slot>
 
-                <x-slot:content class="!p-0">
+                <x-slot:content class="!p-0 !bg-spotify-surface">
                     <!-- Account Profile Hero Section -->
-                    <div class="p-4 border-b border-zinc-200">
-                        <div class="grid grid-cols-[auto_1fr] items-center gap-4 rounded-xl border border-zinc-200 p-2.5">
+                    <div class="p-4 border-b border-spotify-hover">
+                        <div class="grid grid-cols-[auto_1fr] items-center gap-4 rounded-xl border border-spotify-hover p-2.5">
                             <div>
                                 <img
                                 src="{{ auth()->user()?->image_url ??  bagisto_asset('images/user-placeholder.png') }}"
@@ -270,7 +273,7 @@
                             @guest('customer')
                                 <a
                                     href="{{ route('shop.customer.session.create') }}"
-                                    class="flex text-base font-medium"
+                                    class="flex text-base font-medium text-white"
                                 >
                                     @lang('shop::app.components.layouts.header.mobile.login')
 
@@ -283,9 +286,9 @@
                                     class="flex flex-col justify-between gap-2.5 max-md:gap-0"
                                     v-pre
                                 >
-                                    <p class="text-2xl break-all font-mediums max-md:text-xl">Hello! {{ auth()->user()?->first_name }}</p>
+                                    <p class="text-2xl break-all font-mediums max-md:text-xl text-white">Hello! {{ auth()->user()?->first_name }}</p>
 
-                                    <p class="no-underline text-zinc-500 max-md:text-sm">{{ auth()->user()?->email }}</p>
+                                    <p class="no-underline text-spotify-text-gray max-md:text-sm">{{ auth()->user()?->email }}</p>
                                 </div>
                             @endauth
                         </div>
@@ -299,10 +302,10 @@
                     {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.categories.after') !!}
                 </x-slot>
 
-                <x-slot:footer>
+                <x-slot:footer class="!bg-spotify-surface !border-spotify-hover">
                     <!-- Localization & Currency Section -->
                 @if(core()->getCurrentChannel()->locales()->count() > 1 || core()->getCurrentChannel()->currencies()->count() > 1 )
-                                    <div class="fixed bottom-0 z-10 grid w-full max-w-full grid-cols-[1fr_auto_1fr] items-center justify-items-center border-t border-zinc-200 bg-white px-5 ltr:left-0 rtl:right-0">
+                                    <div class="fixed bottom-0 z-10 grid w-full max-w-full grid-cols-[1fr_auto_1fr] items-center justify-items-center border-t border-spotify-hover bg-spotify-surface px-5 ltr:left-0 rtl:right-0">
                                         <!-- Filter Drawer -->
                                         <x-shop::drawer
                                             position="bottom"
@@ -311,7 +314,7 @@
                                             <!-- Drawer Toggler -->
                                             <x-slot:toggle>
                                                 <div
-                                                    class="flex cursor-pointer items-center gap-x-2.5 px-2.5 py-3.5 text-lg font-medium uppercase max-md:py-3 max-sm:text-base"
+                                                    class="flex cursor-pointer items-center gap-x-2.5 px-2.5 py-3.5 text-lg font-medium uppercase max-md:py-3 max-sm:text-base text-white"
                                                     role="button"
                                                     v-pre
                                                 >
@@ -320,16 +323,16 @@
                                             </x-slot>
 
                                             <!-- Drawer Header -->
-                                            <x-slot:header>
+                                            <x-slot:header class="!bg-spotify-surface !border-spotify-hover">
                                                 <div class="flex items-center justify-between">
-                                                    <p class="text-lg font-semibold">
+                                                    <p class="text-lg font-semibold text-white">
                                                         @lang('shop::app.components.layouts.header.mobile.currencies')
                                                     </p>
                                                 </div>
                                             </x-slot>
 
                                             <!-- Drawer Content -->
-                                            <x-slot:content class="!px-0">
+                                            <x-slot:content class="!px-0 !bg-spotify-surface">
                                                 <div
                                                     class="overflow-auto"
                                                     :style="{ height: getCurrentScreenHeight }"
@@ -340,7 +343,7 @@
                                         </x-shop::drawer>
 
                                         <!-- Seperator -->
-                                        <span class="h-5 w-0.5 bg-zinc-200"></span>
+                                        <span class="h-5 w-0.5 bg-spotify-hover"></span>
 
                                         <!-- Sort Drawer -->
                                         <x-shop::drawer
@@ -350,7 +353,7 @@
                                             <!-- Drawer Toggler -->
                                             <x-slot:toggle>
                                                 <div
-                                                    class="flex cursor-pointer items-center gap-x-2.5 px-2.5 py-3.5 text-lg font-medium uppercase max-md:py-3 max-sm:text-base"
+                                                    class="flex cursor-pointer items-center gap-x-2.5 px-2.5 py-3.5 text-lg font-medium uppercase max-md:py-3 max-sm:text-base text-white"
                                                     role="button"
                                                     v-pre
                                                 >
@@ -370,16 +373,16 @@
                                             </x-slot>
 
                                             <!-- Drawer Header -->
-                                            <x-slot:header>
+                                            <x-slot:header class="!bg-spotify-surface !border-spotify-hover">
                                                 <div class="flex items-center justify-between">
-                                                    <p class="text-lg font-semibold">
+                                                    <p class="text-lg font-semibold text-white">
                                                         @lang('shop::app.components.layouts.header.mobile.locales')
                                                     </p>
                                                 </div>
                                             </x-slot>
 
                                             <!-- Drawer Content -->
-                                            <x-slot:content class="!px-0">
+                                            <x-slot:content class="!px-0 !bg-spotify-surface">
                                                 <div
                                                     class="overflow-auto"
                                                     :style="{ height: getCurrentScreenHeight }"
@@ -399,7 +402,7 @@
         id="v-mobile-category-template"
     >
             <!-- Wrapper with transition effects -->
-    <div class="relative h-full overflow-hidden">
+    <div class="relative h-full overflow-hidden bg-spotify-surface">
         <!-- Sliding container -->
             <div
                 class="flex h-full transition-transform duration-300"
@@ -417,7 +420,7 @@
                             :class="{'mb-2': category.children && category.children.length}"
                         >
                         <div class="flex items-center justify-between py-2 transition-colors duration-200 cursor-pointer">
-                            <a :href="category.url" class="text-base font-medium text-black">
+                            <a :href="category.url" class="text-base font-medium text-white hover:text-spotify-green transition-all">
                                 @{{ category.name }}
                             </a>
                         </div>
@@ -432,13 +435,13 @@
                                         class="flex items-center justify-between py-2 transition-colors duration-200 cursor-pointer"
                                         @click="showThirdLevel(secondLevelCategory, category, $event)"
                                     >
-                                    <a :href="secondLevelCategory.url" class="text-sm font-normal">
+                                    <a :href="secondLevelCategory.url" class="text-sm font-normal text-spotify-text-gray hover:text-white transition-all">
                                         @{{ secondLevelCategory.name }}
                                     </a>
 
                                         <span
                                             v-if="secondLevelCategory.children && secondLevelCategory.children.length"
-                                            class="icon-arrow-right rtl:icon-arrow-left"
+                                            class="icon-arrow-right rtl:icon-arrow-left text-spotify-text-gray"
                                         ></span>
                                 </div>
                             </div>
@@ -452,14 +455,14 @@
                     class="flex-shrink-0 w-full h-full"
                     v-if="currentViewLevel === 'third'"
                 >
-                <div class="px-6 py-4 border-b border-gray-200">
+                <div class="px-6 py-4 border-b border-spotify-hover">
                         <button
                             @click="goBackToMainView"
-                            class="flex items-center justify-center gap-2 focus:outline-none"
+                            class="flex items-center justify-center gap-2 focus:outline-none text-white"
                             aria-label="Go back"
                         >
                         <span class="text-lg icon-arrow-left rtl:icon-arrow-right"></span>
-                        <div class="text-base font-medium text-black">
+                        <div class="text-base font-medium">
                             @lang('shop::app.components.layouts.header.mobile.back-button')
                         </div>
                     </button>
@@ -474,7 +477,7 @@
                         >
                             <a
                                 :href="thirdLevelCategory.url"
-                                class="block py-2 text-sm transition-colors duration-200"
+                                class="block py-2 text-sm text-spotify-text-gray hover:text-white transition-all"
                             >
                             @{{ thirdLevelCategory.name }}
                         </a>
