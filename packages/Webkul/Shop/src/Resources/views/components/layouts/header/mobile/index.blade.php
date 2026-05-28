@@ -8,14 +8,16 @@
     $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlist_option');
 @endphp
 
-<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 shadow-sm lg:hidden">
+<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 lg:hidden bg-spotify-surface/80 backdrop-blur-md">
     <div class="flex items-center justify-between w-full">
         <!-- Left Navigation -->
         <div class="flex items-center gap-x-1.5">
             {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.before') !!}
 
             <!-- Drawer -->
-            <v-mobile-drawer></v-mobile-drawer>
+            <div class="text-white">
+                <v-mobile-drawer></v-mobile-drawer>
+            </div>
 
             {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.after') !!}
 
@@ -31,6 +33,7 @@
                     alt="{{ config('app.name') }}"
                     width="131"
                     height="29"
+                    class="brightness-0 invert"
                 >
             </a>
 
@@ -46,6 +49,7 @@
                     <a
                         href="{{ route('shop.compare.index') }}"
                         aria-label="@lang('shop::app.components.layouts.header.mobile.compare')"
+                        class="text-spotify-text-gray hover:text-white transition-all"
                     >
                         <span class="text-2xl cursor-pointer icon-compare"></span>
                     </a>
@@ -56,7 +60,9 @@
                 {!! view_render_event('bagisto.shop.components.layouts.header.mobile.mini_cart.before') !!}
 
                 @if(core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
-                    @include('shop::checkout.cart.mini-cart')
+                    <div class="text-spotify-text-gray hover:text-white transition-all">
+                        @include('shop::checkout.cart.mini-cart')
+                    </div>
                 @endif
 
                 {!! view_render_event('bagisto.shop.components.layouts.header.mobile.mini_cart.after') !!}
@@ -65,8 +71,8 @@
                 <div class="max-md:hidden">
                     <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()->direction === 'ltr' ? 'right' : 'left' }}">
                         <x-slot:toggle>
-                            <span class="text-2xl cursor-pointer icon-users"></span>
-                            </x-slot>
+                            <span class="text-2xl cursor-pointer icon-users text-spotify-text-gray hover:text-white transition-all"></span>
+                        </x-slot>
 
                             <!-- Guest Dropdown -->
                             @guest('customer')
@@ -181,6 +187,7 @@
                         <a
                             href="{{ route('shop.customer.session.create') }}"
                             aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
+                            class="text-spotify-text-gray hover:text-white transition-all"
                         >
                             <span class="text-2xl cursor-pointer icon-users"></span>
                         </a>
@@ -191,6 +198,7 @@
                         <a
                             href="{{ route('shop.customers.account.index') }}"
                             aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
+                            class="text-spotify-text-gray hover:text-white transition-all"
                         >
                             <span class="text-2xl cursor-pointer icon-users"></span>
                         </a>
@@ -212,11 +220,11 @@
         </label>
 
         <div class="relative w-full">
-            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3"></div>
+            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-white text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3"></div>
 
             <input
                 type="text"
-                class="block w-full rounded-xl border border-['#E3E3E3'] px-11 py-3.5 text-sm font-medium text-gray-900 max-md:rounded-lg max-md:px-10 max-md:py-3 max-md:font-normal max-sm:text-xs"
+                class="block w-full rounded-full border-none bg-spotify-card px-11 py-3.5 text-sm font-medium text-white max-md:px-10 max-md:py-3 max-md:font-normal max-sm:text-xs focus:ring-1 focus:ring-white"
                 name="query"
                 value="{{ request('query') }}"
                 placeholder="@lang('shop::app.components.layouts.header.mobile.search-text')"
@@ -224,7 +232,9 @@
             >
 
             @if (core()->getConfigData('catalog.products.settings.image_search'))
-                @include('shop::search.images.index')
+                <div class="absolute right-4 top-3 text-white">
+                    @include('shop::search.images.index')
+                </div>
             @endif
         </div>
     </form>
