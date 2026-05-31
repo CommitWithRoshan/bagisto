@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+    .spotify-scroll::-webkit-scrollbar {
+        width: 12px;
+    }
+
+    .spotify-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .spotify-scroll::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+    }
+
+    .spotify-scroll::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.2);
+    }
+}
+
+.shimmer {
+    background: linear-gradient(90deg, #181818 25%, #282828 50%, #181818 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
 @font-face {
     font-family: "bagisto-shop";
     src: url("../fonts/bagisto-shop.woff") format("woff");
@@ -439,13 +473,9 @@ img.lazy {
     }
 
     .shimmer {
-        animation-duration: 2.2s;
-        animation-fill-mode: forwards;
-        animation-iteration-count: infinite;
-        animation-name: skeleton;
-        animation-timing-function: linear;
-        background: linear-gradient(to right, #F6F6F6 8%, #F0F0F0 18%, #F6F6F6 33%);
-        background-size: 1250px 100%;
+        background: linear-gradient(90deg, #181818 25%, #282828 50%, #181818 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
     }
 
     @keyframes skeleton {

@@ -34,6 +34,13 @@ module.exports = {
                 darkGreen: '#40994A',
                 darkBlue: '#0044F2',
                 darkPink: '#F85156',
+
+                'spotify-black': '#000000',
+                'spotify-surface': '#121212',
+                'spotify-card': '#181818',
+                'spotify-green': '#1DB954',
+                'spotify-hover': '#282828',
+                'spotify-text-gray': '#B3B3B3',
             },
 
             fontFamily: {
