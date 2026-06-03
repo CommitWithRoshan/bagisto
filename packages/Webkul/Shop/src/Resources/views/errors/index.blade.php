@@ -1,7 +1,7 @@
 <x-shop::layouts
-    :has-header="false"
+    :has-header="true"
     :has-feature="false"
-    :has-footer="false"
+    :has-footer="true"
 >
     <!-- Page Title -->
     <x-slot:title>
