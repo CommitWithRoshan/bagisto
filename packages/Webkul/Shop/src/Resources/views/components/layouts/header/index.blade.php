@@ -1,203 +1,89 @@
 {!! view_render_event('bagisto.shop.layout.header.before') !!}
 
-@if(core()->getCurrentChannel()->locales()->count() > 1 || core()->getCurrentChannel()->currencies()->count() > 1 )
-    <div class="max-lg:hidden">
-        <x-shop::layouts.header.desktop.top />
+<header class="sticky top-0 z-10 bg-spotify-surface/80 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-2 max-md:hidden">
+            <button class="bg-black/40 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/60 transition-colors">
+                <span class="icon-arrow-left"></span>
+            </button>
+            <button class="bg-black/40 text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-black/60 transition-colors">
+                <span class="icon-arrow-right"></span>
+            </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-96 max-md:w-full">
+            <form action="{{ route('shop.search.index') }}" class="relative group">
+                <span class="icon-search absolute left-4 top-1/2 -translate-y-1/2 text-spotify-text-gray group-hover:text-white transition-colors"></span>
+                <input
+                    type="text"
+                    name="query"
+                    value="{{ request('query') }}"
+                    placeholder="What do you want to play?"
+                    class="w-full bg-spotify-hover text-white rounded-full py-3 px-12 text-sm border-none focus:ring-2 focus:ring-white transition-all placeholder:text-spotify-text-gray"
+                >
+            </form>
+        </div>
     </div>
-@endif
 
-<header class="shadow-gray sticky top-0 z-10 bg-white shadow-sm max-lg:shadow-none">
-    <v-header-switcher>
-        <!-- Desktop Header Shimmer -->
-        <div class="flex flex-wrap max-lg:hidden">
-            <div class="flex min-h-[78px] w-full justify-between border border-b border-l-0 border-r-0 border-t-0 px-[60px] max-1180:px-8">
-                <!-- Left Navigation Section -->
-                <div class="flex items-center gap-x-10 max-[1180px]:gap-x-5">
-                    <!-- Logo Shimmer -->
-                    <span
-                        class="shimmer block h-[29px] w-[131px] rounded"
-                        role="presentation"
-                    >
-                    </span>
-
-                    <!-- Categories Shimmer -->
-                    <div class="flex items-center gap-5">
-                        <span
-                            class="shimmer h-6 w-20 rounded"
-                            role="presentation"
-                        >
-                        </span>
-
-                        <span
-                            class="shimmer h-6 w-20 rounded"
-                            role="presentation"
-                        >
-                        </span>
-
-                        <span
-                            class="shimmer h-6 w-20 rounded"
-                            role="presentation"
-                        >
-                        </span>
+    <div class="flex items-center gap-4">
+        <!-- User Menu -->
+        <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()->direction === 'ltr' ? 'right' : 'left' }}">
+            <x-slot:toggle>
+                <button class="bg-black/40 hover:bg-black/60 rounded-full p-1 flex items-center gap-2 transition-colors pr-3">
+                    <div class="w-7 h-7 rounded-full bg-spotify-card flex items-center justify-center overflow-hidden">
+                        <span class="icon-users text-white"></span>
                     </div>
-                </div>
+                    <span class="text-white text-sm font-bold max-md:hidden">
+                        @auth('customer')
+                            {{ auth()->guard('customer')->user()->first_name }}
+                        @else
+                            Guest
+                        @endauth
+                    </span>
+                    <span class="icon-arrow-down text-white text-xs"></span>
+                </button>
+            </x-slot>
 
-                <!-- Right Navigation Section -->
-                <div class="flex items-center gap-x-9 max-[1100px]:gap-x-6 max-lg:gap-x-8">
-                    <!-- Search Bar Shimmer -->
-                    <div class="relative w-full max-w-[445px]">
-                        <span
-                            class="shimmer block h-[42px] w-[250px] rounded-lg px-11 py-3"
-                            role="presentation"
-                        >
-                        </span>
+            <x-slot:content class="bg-spotify-card border-none shadow-xl min-w-[200px]">
+                @guest('customer')
+                    <div class="p-1">
+                        <a href="{{ route('shop.customer.session.create') }}" class="flex items-center justify-between px-3 py-3 text-white hover:bg-spotify-hover rounded-sm transition-colors font-medium">
+                            @lang('shop::app.components.layouts.header.desktop.bottom.sign-in')
+                        </a>
+                        <a href="{{ route('shop.customers.register.index') }}" class="flex items-center justify-between px-3 py-3 text-white hover:bg-spotify-hover rounded-sm transition-colors font-medium border-t border-spotify-hover">
+                            @lang('shop::app.components.layouts.header.desktop.bottom.sign-up')
+                        </a>
                     </div>
+                @endguest
 
-                    <!-- Right Navigation Icons Shimmer -->
-                    <div class="mt-1.5 flex gap-x-8 max-[1100px]:gap-x-6 max-lg:gap-x-8">
-                        <!-- Compare Icon Shimmer -->
-                        <span
-                            class="shimmer h-6 w-6 rounded"
-                            role="presentation"
-                        >
-                        </span>
+                @auth('customer')
+                    <div class="p-1">
+                        <a href="{{ route('shop.customers.account.profile.index') }}" class="flex items-center justify-between px-3 py-3 text-white hover:bg-spotify-hover rounded-sm transition-colors font-medium">
+                            Account
+                        </a>
+                        <a href="{{ route('shop.customers.account.orders.index') }}" class="flex items-center justify-between px-3 py-3 text-white hover:bg-spotify-hover rounded-sm transition-colors font-medium">
+                            Orders
+                        </a>
 
-                        <!-- Cart Icon Shimmer -->
-                        <span
-                            class="shimmer h-6 w-6 rounded"
-                            role="presentation"
+                        <x-shop::form
+                            method="DELETE"
+                            action="{{ route('shop.customer.session.destroy') }}"
+                            id="customerLogout"
+                        />
+                        <a
+                            href="{{ route('shop.customer.session.destroy') }}"
+                            onclick="event.preventDefault(); document.getElementById('customerLogout').submit();"
+                            class="flex items-center justify-between px-3 py-3 text-white hover:bg-spotify-hover rounded-sm transition-colors font-medium border-t border-spotify-hover"
                         >
-                        </span>
-
-                        <!-- Profile Icon Shimmer -->
-                        <span
-                            class="shimmer h-6 w-6 rounded"
-                            role="presentation"
-                        >
-                        </span>
+                            Log out
+                        </a>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Header Shimmer -->
-        <div class="flex flex-wrap gap-4 px-4 pb-4 pt-6 shadow-sm lg:hidden">
-            <div class="flex w-full items-center justify-between">
-                <!-- Left Navigation -->
-                <div class="flex items-center gap-x-1.5">
-                    <!-- Hamburger Menu Shimmer -->
-                    <span 
-                        class="shimmer block h-6 w-6 rounded" 
-                        role="presentation"
-                    >
-                    </span>
-                    
-                    <!-- Logo Shimmer -->
-                    <span 
-                        class="shimmer block h-[29px] w-[131px] rounded" 
-                        role="presentation"
-                    >
-                    </span>
-                </div>
-
-                <!-- Right Navigation Icons -->
-                <div class="flex items-center gap-x-5 max-md:gap-x-4">
-                    <!-- Compare Icon Shimmer -->
-                    <span 
-                        class="shimmer block h-6 w-6 rounded" 
-                        role="presentation"
-                    >
-                    </span>
-                    
-                    <!-- Cart Icon Shimmer -->
-                    <span 
-                        class="shimmer block h-6 w-6 rounded" 
-                        role="presentation"
-                    >
-                    </span>
-                    
-                    <!-- Profile Icon Shimmer -->
-                    <span 
-                        class="shimmer block h-6 w-6 rounded" 
-                        role="presentation"
-                    >
-                    </span>
-                </div>
-            </div>
-
-            <!-- Search Bar Shimmer -->
-            <div class="flex w-full items-center">
-                <div class="relative w-full">
-                    <span
-                        class="shimmer block h-[42px] w-full rounded-xl px-11 py-3.5 max-md:rounded-lg"
-                        role="presentation"
-                    >
-                    </span>
-                </div>
-            </div>
-        </div>
-    </v-header-switcher>
+                @endauth
+            </x-slot>
+        </x-shop::dropdown>
+    </div>
 </header>
 
 {!! view_render_event('bagisto.shop.layout.header.after') !!}
-
-@pushOnce('scripts')
-    <script 
-        type="text/x-template" 
-        id="v-header-switcher-template"
-    >
-        <v-desktop-header v-if="isDesktop"></v-desktop-header>
-        
-        <v-mobile-header v-else></v-mobile-header>
-    </script>
-
-    <script type="module">
-        app.component('v-header-switcher', {
-            template: '#v-header-switcher-template',
-
-            data() {
-                return {
-                    isDesktop: window.innerWidth >= 1024
-                }
-            },
-
-            mounted() {
-                this.media = window.matchMedia('(min-width: 1024px)');
-
-                this.media.addEventListener('change', this.handleMedia);
-            },
-
-            beforeUnmount() {
-                this.media.removeEventListener('change', this.handleMedia);
-            },
-
-            methods: {
-                handleMedia(e) {
-                    this.isDesktop = e.matches;
-                }
-            }
-        });
-
-        app.component('v-desktop-header', {
-            template: '#v-desktop-header-template'
-        });
-
-        app.component('v-mobile-header', {
-            template: '#v-mobile-header-template'
-        });
-    </script>
-
-    <script 
-        type="text/x-template" 
-        id="v-desktop-header-template"
-    >
-        <x-shop::layouts.header.desktop />
-    </script>
-
-    <script 
-        type="text/x-template" 
-        id="v-mobile-header-template"
-    >
-        <x-shop::layouts.header.mobile />
-    </script>
-@endPushOnce
