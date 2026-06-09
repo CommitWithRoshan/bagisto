@@ -1,0 +1,83 @@
+
+   INFO  Server running on [http://127.0.0.1:8000].
+
+  Press Ctrl+C to stop the server
+
+  2026-06-09 20:39:43 / ................................................ ~ 1s
+  2026-06-09 20:39:44 /install ................................... ~ 500.55ms
+  2026-06-09 20:39:44 /_debugbar/assets/stylesheets ................ ~ 0.08ms
+  2026-06-09 20:39:44 /_debugbar/assets/javascript ................. ~ 0.62ms
+  2026-06-09 20:39:44 /themes/installer/default/build/assets/app-B5VgUkIN.css  ~ 1.18ms
+  2026-06-09 20:39:44 /install ..................................... ~ 0.15ms
+  2026-06-09 20:39:44 /install ..................................... ~ 0.05ms
+  2026-06-09 20:39:44 /themes/installer/default/build/assets/app-D7nQfNK8.js  ~ 3.92ms
+  2026-06-09 20:39:44 /install ................................... ~ 500.71ms
+  2026-06-09 20:39:45 /themes/installer/default/build/assets/bagisto-logo-CXf-crI0.svg  ~ 0.06ms
+  2026-06-09 20:39:45 /themes/installer/default/build/assets/bagisto-installer-CR1_oTt2.woff  ~ 0.05ms
+  2026-06-09 20:39:45 /_boost/browser-logs ......................... ~ 0.04ms
+  2026-06-09 20:39:45 /install ................................... ~ 500.60ms
+  2026-06-09 20:40:56 / .......................................... ~ 500.47ms
+
+   INFO  Environment modified. Restarting server...
+
+   INFO  Server running on [http://127.0.0.1:8000].
+
+  Press Ctrl+C to stop the server
+
+  2026-06-09 20:41:45 / ................................................ ~ 1s
+  2026-06-09 20:41:46 /_debugbar/assets/stylesheets ................ ~ 0.07ms
+  2026-06-09 20:41:46 /_debugbar/assets/javascript ................. ~ 0.71ms
+  2026-06-09 20:46:37 / ............................................ ~ 0.20ms
+  2026-06-09 20:46:37 /_debugbar/assets/stylesheets ................ ~ 0.09ms
+  2026-06-09 20:46:37 /themes/shop/default/build/assets/app-CVyUGuXm.css  ~ 0.65ms
+  2026-06-09 20:46:37 /themes/shop/default/build/assets/app-DsP8OK1c.css  ~ 0.76ms
+  2026-06-09 20:46:37 /themes/shop/default/build/assets/vue-ClZLV_LB.js  ~ 0.85ms
+  2026-06-09 20:46:37 /themes/shop/default/build/assets/vendor-x4txe7Lb.js  ~ 0.93ms
+  2026-06-09 20:46:37 /themes/shop/default/build/assets/app-BMjsB2BM.js  ~ 1.04ms
+  2026-06-09 20:46:37 /_debugbar/assets/javascript ................. ~ 0.05ms
+  2026-06-09 20:46:37 /themes/shop/default/build/assets/veeValidate-BBKYwYAe.js  ~ 0.68ms
+  2026-06-09 20:46:37 /themes/shop/default/build/assets/logo-CZWQQgOF.svg  ~ 0.05ms
+  2026-06-09 20:46:37 /themes/shop/default/build/assets/bagisto-shop-BHAKyv0r.woff  ~ 0.26ms
+  2026-06-09 20:46:37 /api/checkout/cart ........................... ~ 0.05ms
+  2026-06-09 20:46:38 /themes/shop/default/build/assets/default-language-BxH8WlkY.svg  ~ 0.06ms
+  2026-06-09 20:46:38 /_debugbar/open .............................. ~ 0.04ms
+  2026-06-09 20:47:13 / ............................................ ~ 0.15ms
+  2026-06-09 20:47:13 /_debugbar/assets/stylesheets ................ ~ 0.10ms
+  2026-06-09 20:47:13 /themes/shop/default/build/assets/app-CVyUGuXm.css  ~ 0.69ms
+  2026-06-09 20:47:13 /themes/shop/default/build/assets/app-DsP8OK1c.css  ~ 0.78ms
+  2026-06-09 20:47:13 /themes/shop/default/build/assets/vue-ClZLV_LB.js  ~ 0.85ms
+  2026-06-09 20:47:13 /themes/shop/default/build/assets/vendor-x4txe7Lb.js  ~ 0.94ms
+  2026-06-09 20:47:13 /themes/shop/default/build/assets/app-BMjsB2BM.js  ~ 1.05ms
+  2026-06-09 20:47:13 /themes/shop/default/build/assets/veeValidate-BBKYwYAe.js  ~ 0.05ms
+  2026-06-09 20:47:13 /_debugbar/assets/javascript ................. ~ 0.14ms
+  2026-06-09 20:47:13 /themes/shop/default/build/assets/logo-CZWQQgOF.svg  ~ 0.05ms
+  2026-06-09 20:47:14 /themes/shop/default/build/assets/bagisto-shop-BHAKyv0r.woff  ~ 0.24ms
+  2026-06-09 20:47:14 /api/checkout/cart ........................... ~ 0.05ms
+  2026-06-09 20:47:14 /_debugbar/open .............................. ~ 0.06ms
+  2026-06-09 20:51:18 / .......................................... ~ 503.40ms
+  2026-06-09 20:51:18 / ............................................ ~ 0.06ms
+  2026-06-09 20:51:18 /_debugbar/assets/stylesheets ................ ~ 5.43ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/app-CVyUGuXm.css  ~ 6.17ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/app-DsP8OK1c.css  ~ 6.29ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/vue-ClZLV_LB.js  ~ 0.43ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/app-BMjsB2BM.js  ~ 6.50ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/vendor-x4txe7Lb.js  ~ 0.50ms
+  2026-06-09 20:51:18 /_debugbar/assets/stylesheets ................ ~ 0.15ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/veeValidate-BBKYwYAe.js  ~ 0.93ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/app-CVyUGuXm.css  ~ 1.03ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/app-DsP8OK1c.css  ~ 1.13ms
+  2026-06-09 20:51:19 /themes/shop/default/build/assets/vue-ClZLV_LB.js  ~ 0.26ms
+  2026-06-09 20:51:18 /themes/shop/default/build/assets/app-BMjsB2BM.js  ~ 1.00ms
+  2026-06-09 20:51:19 /themes/shop/default/build/assets/vendor-x4txe7Lb.js  ~ 0.33ms
+  2026-06-09 20:51:19 /_debugbar/assets/javascript ................. ~ 0.31ms
+  2026-06-09 20:51:19 /_debugbar/assets/javascript ................. ~ 0.07ms
+  2026-06-09 20:51:19 /themes/shop/default/build/assets/veeValidate-BBKYwYAe.js  ~ 0.64ms
+  2026-06-09 20:51:19 /themes/shop/default/build/assets/logo-CZWQQgOF.svg  ~ 0.72ms
+  2026-06-09 20:51:19 /themes/shop/default/build/assets/logo-CZWQQgOF.svg  ~ 0.20ms
+  2026-06-09 20:51:19 /themes/shop/default/build/assets/bagisto-shop-BHAKyv0r.woff  ~ 0.06ms
+  2026-06-09 20:51:19 /themes/shop/default/build/assets/bagisto-shop-BHAKyv0r.woff  ~ 0.05ms
+  2026-06-09 20:51:19 /api/checkout/cart ........................... ~ 0.16ms
+  2026-06-09 20:51:19 /api/checkout/cart ........................... ~ 0.06ms
+  2026-06-09 20:51:19 /_debugbar/open .............................. ~ 0.07ms
+  2026-06-09 20:51:19 /_debugbar/open .............................. ~ 0.05ms
+  2026-06-09 20:51:19 /themes/shop/default/build/assets/default-language-BxH8WlkY.svg  ~ 2.10ms
