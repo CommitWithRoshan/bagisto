@@ -8,8 +8,8 @@
     $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlist_option');
 @endphp
 
-<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 shadow-sm lg:hidden">
-    <div class="flex items-center justify-between w-full">
+<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 lg:hidden bg-spotify-surface/80 backdrop-blur-md">
+    <div class="flex items-center justify-between w-full text-white">
         <!-- Left Navigation -->
         <div class="flex items-center gap-x-1.5">
             {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.before') !!}
@@ -29,6 +29,7 @@
                 <img
                     src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
                     alt="{{ config('app.name') }}"
+                    class="invert"
                     width="131"
                     height="29"
                 >
@@ -212,11 +213,11 @@
         </label>
 
         <div class="relative w-full">
-            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3"></div>
+            <div class="icon-search pointer-events-none absolute top-1/2 -translate-y-1/2 flex items-center text-2xl max-md:text-xl ltr:left-4 rtl:right-4 text-spotify-text-gray"></div>
 
             <input
                 type="text"
-                class="block w-full rounded-xl border border-['#E3E3E3'] px-11 py-3.5 text-sm font-medium text-gray-900 max-md:rounded-lg max-md:px-10 max-md:py-3 max-md:font-normal max-sm:text-xs"
+                class="block w-full rounded-full border border-white/10 bg-spotify-card px-12 py-3 text-sm font-medium text-white max-md:px-11 max-md:py-2.5"
                 name="query"
                 value="{{ request('query') }}"
                 placeholder="@lang('shop::app.components.layouts.header.mobile.search-text')"
