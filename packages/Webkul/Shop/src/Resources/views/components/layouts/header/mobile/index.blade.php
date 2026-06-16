@@ -8,8 +8,8 @@
     $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlist_option');
 @endphp
 
-<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 shadow-sm lg:hidden">
-    <div class="flex items-center justify-between w-full">
+<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 bg-spotify-surface/80 backdrop-blur-md lg:hidden">
+    <div class="flex items-center justify-between w-full text-white">
         <!-- Left Navigation -->
         <div class="flex items-center gap-x-1.5">
             {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.before') !!}
@@ -31,6 +31,7 @@
                     alt="{{ config('app.name') }}"
                     width="131"
                     height="29"
+                    style="filter: invert(1);"
                 >
             </a>
 
@@ -212,11 +213,11 @@
         </label>
 
         <div class="relative w-full">
-            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3"></div>
+            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3 text-spotify-text-gray"></div>
 
             <input
                 type="text"
-                class="block w-full rounded-xl border border-['#E3E3E3'] px-11 py-3.5 text-sm font-medium text-gray-900 max-md:rounded-lg max-md:px-10 max-md:py-3 max-md:font-normal max-sm:text-xs"
+                class="block w-full rounded-full border border-white/5 bg-spotify-card px-11 py-3 text-sm font-medium text-white focus:bg-spotify-hover focus:border-white/20 outline-none max-md:px-10"
                 name="query"
                 value="{{ request('query') }}"
                 placeholder="@lang('shop::app.components.layouts.header.mobile.search-text')"
