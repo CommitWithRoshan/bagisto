@@ -55,7 +55,7 @@
         type="text/x-template"
         id="v-topbar-template"
     >
-        <div class="flex w-full items-center justify-between border border-b border-l-0 border-r-0 border-t-0 px-16">
+        <div class="flex w-full items-center justify-between gap-4">
             {!! view_render_event('bagisto.shop.components.layouts.header.desktop.top.currency_switcher.before') !!}
 
             <!-- Currency Switcher -->
@@ -63,18 +63,16 @@
                 <!-- Dropdown Toggler -->
                 <x-slot:toggle>
                     <div
-                        class="flex cursor-pointer gap-2.5 py-3"
+                        class="flex cursor-pointer items-center gap-2 text-spotify-text-gray hover:text-white transition-all text-sm font-bold"
                         role="button"
                         tabindex="0"
-                        @click="currencyToggler = ! currencyToggler"
                     >
                         <span v-pre>
                             {{ core()->getCurrentCurrency()->symbol . ' ' . core()->getCurrentCurrencyCode() }}
                         </span>
 
                         <span
-                            class="text-2xl"
-                            :class="{'icon-arrow-up': currencyToggler, 'icon-arrow-down': ! currencyToggler}"
+                            class="text-xl icon-arrow-down"
                             role="presentation"
                         >
                         </span>
@@ -82,27 +80,12 @@
                 </x-slot>
 
                 <!-- Dropdown Content -->
-                <x-slot:content class="journal-scroll max-h-[500px] !p-0">
+                <x-slot:content class="journal-scroll max-h-[500px] !p-0 !bg-spotify-hover !border-white/10">
                     <v-currency-switcher></v-currency-switcher>
                 </x-slot>
             </x-shop::dropdown>
 
             {!! view_render_event('bagisto.shop.components.layouts.header.desktop.top.currency_switcher.after') !!}
-
-            <p
-                class="py-3 text-xs font-medium"
-                v-pre
-            >
-                {{ core()->getConfigData('general.content.header_offer.title') }}
-                
-                <a 
-                    href="{{ core()->getConfigData('general.content.header_offer.redirection_link') }}" 
-                    class="underline"
-                    role="button"
-                >
-                    {{ core()->getConfigData('general.content.header_offer.redirection_title') }}
-                </a>
-            </p>
 
             {!! view_render_event('bagisto.shop.components.layouts.header.desktop.top.locale_switcher.before') !!}
 
@@ -111,17 +94,16 @@
                 <x-slot:toggle>
                     <!-- Dropdown Toggler -->
                     <div
-                        class="flex cursor-pointer items-center gap-2.5 py-3"
+                        class="flex cursor-pointer items-center gap-2 text-spotify-text-gray hover:text-white transition-all text-sm font-bold"
                         role="button"
                         tabindex="0"
-                        @click="localeToggler = ! localeToggler"
                     >
                         <img
                             src="{{ ! empty(core()->getCurrentLocale()->logo_url)
                                     ? core()->getCurrentLocale()->logo_url
                                     : bagisto_asset('images/default-language.svg')
                                 }}"
-                            class="h-full"
+                            class="h-4"
                             alt="@lang('shop::app.components.layouts.header.desktop.top.default-locale')"
                             width="24"
                             height="16"
@@ -132,15 +114,14 @@
                         </span>
 
                         <span
-                            class="text-2xl"
-                            :class="{'icon-arrow-up': localeToggler, 'icon-arrow-down': ! localeToggler}"
+                            class="text-xl icon-arrow-down"
                             role="presentation"
                         ></span>
                     </div>
                 </x-slot>
             
                 <!-- Dropdown Content -->
-                <x-slot:content class="journal-scroll max-h-[500px] !p-0">
+                <x-slot:content class="journal-scroll max-h-[500px] !p-0 !bg-spotify-hover !border-white/10">
                     <v-locale-switcher></v-locale-switcher>
                 </x-slot>
             </x-shop::dropdown>
@@ -153,11 +134,11 @@
         type="text/x-template"
         id="v-currency-switcher-template"
     >
-        <div class="my-2.5 grid gap-1 overflow-auto max-md:my-0 sm:max-h-[500px]">
+        <div class="grid overflow-auto max-md:my-0 sm:max-h-[500px]">
             <span
-                class="cursor-pointer px-5 py-2 text-base hover:bg-gray-100"
+                class="cursor-pointer px-5 py-2 text-white hover:bg-white/10"
                 v-for="currency in currencies"
-                :class="{'bg-gray-100': currency.code == '{{ core()->getCurrentCurrencyCode() }}'}"
+                :class="{'bg-white/10': currency.code == '{{ core()->getCurrentCurrencyCode() }}'}"
                 @click="change(currency)"
             >
                 @{{ currency.symbol + ' ' + currency.code }}
@@ -169,10 +150,10 @@
         type="text/x-template"
         id="v-locale-switcher-template"
     >
-        <div class="my-2.5 grid gap-1 overflow-auto max-md:my-0 sm:max-h-[500px]">
+        <div class="grid overflow-auto max-md:my-0 sm:max-h-[500px]">
             <span
-                class="flex cursor-pointer items-center gap-2.5 px-5 py-2 text-base hover:bg-gray-100"
-                :class="{'bg-gray-100': locale.code == '{{ app()->getLocale() }}'}"
+                class="flex cursor-pointer items-center gap-2.5 px-5 py-2 text-white hover:bg-white/10"
+                :class="{'bg-white/10': locale.code == '{{ app()->getLocale() }}'}"
                 v-for="locale in locales"
                 @click="change(locale)"                  
             >
