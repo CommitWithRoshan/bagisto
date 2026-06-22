@@ -1,50 +1,16 @@
 {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.before') !!}
 
-<div class="flex min-h-[78px] w-full justify-between border border-b border-l-0 border-r-0 border-t-0 px-[60px] max-1180:px-8">
-    <!--
-        This section will provide categories for the first, second, and third levels. If
-        additional levels are required, users can customize them according to their needs.
-    -->
+<div class="flex min-h-[78px] w-full justify-between border-b border-white/5 px-[60px] max-1180:px-8">
     <!-- Left Nagivation Section -->
     <div class="flex items-center gap-x-10 max-[1180px]:gap-x-5">
-        {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.logo.before') !!}
-
-        <a
-            href="{{ route('shop.home.index') }}"
-            aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.bagisto')"
-        >
-            <img
-                src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
-                width="131"
-                height="29"
-                alt="{{ config('app.name') }}"
-            >
-        </a>
-
-        {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.logo.after') !!}
-
-        {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.category.before') !!}
-
-        <v-desktop-category>
-            <div class="flex items-center gap-5">
-                <span
-                    class="w-20 h-6 rounded shimmer"
-                    role="presentation"
-                ></span>
-
-                <span
-                    class="w-20 h-6 rounded shimmer"
-                    role="presentation"
-                ></span>
-
-                <span
-                    class="w-20 h-6 rounded shimmer"
-                    role="presentation"
-                ></span>
-            </div>
-        </v-desktop-category>
-
-        {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.category.after') !!}
+        <div class="flex items-center gap-2">
+            <button class="flex items-center justify-center w-8 h-8 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors">
+                <span class="icon-arrow-left text-xl"></span>
+            </button>
+            <button class="flex items-center justify-center w-8 h-8 rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors">
+                <span class="icon-arrow-right text-xl"></span>
+            </button>
+        </div>
     </div>
 
     <!-- Right Nagivation Section -->
@@ -66,13 +32,13 @@
                     @lang('shop::app.components.layouts.header.desktop.bottom.search')
                 </label>
 
-                <div class="icon-search pointer-events-none absolute top-2.5 flex items-center text-xl ltr:left-3 rtl:right-3"></div>
+                <div class="icon-search pointer-events-none absolute top-3 flex items-center text-xl ltr:left-4 rtl:right-4 text-spotify-text-gray"></div>
 
                 <input
                     type="text"
                     name="query"
                     value="{{ request('query') }}"
-                    class="block w-full py-3 text-xs font-medium text-gray-900 transition-all border border-transparent rounded-lg bg-zinc-100 px-11 hover:border-gray-400 focus:border-gray-400"
+                    class="block w-[350px] py-3 text-sm font-medium text-white transition-all border border-white/5 rounded-full bg-spotify-card px-11 hover:bg-spotify-hover focus:bg-spotify-hover focus:border-white/20 outline-none"
                     minlength="{{ core()->getConfigData('catalog.products.search.min_query_length') }}"
                     maxlength="{{ core()->getConfigData('catalog.products.search.max_query_length') }}"
                     placeholder="@lang('shop::app.components.layouts.header.desktop.bottom.search-text')"
@@ -81,13 +47,6 @@
                     pattern="[^\\]+"
                     required
                 >
-
-                <button
-                    type="submit"
-                    class="hidden"
-                    aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.submit')"
-                >
-                </button>
 
                 @if (core()->getConfigData('catalog.products.settings.image_search'))
                     @include('shop::search.images.index')
@@ -98,7 +57,7 @@
         {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.search_bar.after') !!}
 
         <!-- Right Navigation Links -->
-        <div class="mt-1.5 flex gap-x-8 max-[1100px]:gap-x-6 max-lg:gap-x-8">
+        <div class="flex items-center gap-x-6 max-[1100px]:gap-x-4 max-lg:gap-x-6">
 
             {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.compare.before') !!}
 
@@ -107,6 +66,7 @@
                 <a
                     href="{{ route('shop.compare.index') }}"
                     aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.compare')"
+                    class="text-spotify-text-gray hover:text-white transition-colors"
                 >
                     <span
                         class="inline-block text-2xl cursor-pointer icon-compare"
@@ -132,7 +92,7 @@
             <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()->direction === 'ltr' ? 'right' : 'left' }}">
                 <x-slot:toggle>
                     <span
-                        class="inline-block text-2xl cursor-pointer icon-users"
+                        class="inline-block text-2xl cursor-pointer icon-users text-spotify-text-gray hover:text-white transition-colors"
                         role="button"
                         aria-label="@lang('shop::app.components.layouts.header.desktop.bottom.profile')"
                         tabindex="0"
@@ -141,18 +101,18 @@
 
                 <!-- Guest Dropdown -->
                 @guest('customer')
-                    <x-slot:content>
+                    <x-slot:content class="bg-spotify-card border border-white/10 shadow-2xl">
                         <div class="grid gap-2.5">
-                            <p class="text-xl font-dmserif">
+                            <p class="text-xl font-dmserif text-white">
                                 @lang('shop::app.components.layouts.header.desktop.bottom.welcome-guest')
                             </p>
 
-                            <p class="text-sm">
+                            <p class="text-sm text-spotify-text-gray">
                                 @lang('shop::app.components.layouts.header.desktop.bottom.dropdown-text')
                             </p>
                         </div>
 
-                        <p class="w-full mt-3 border border-zinc-200"></p>
+                        <p class="w-full mt-3 border border-white/5"></p>
 
                         {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.customers_action.before') !!}
 
@@ -161,14 +121,14 @@
 
                             <a
                                 href="{{ route('shop.customer.session.create') }}"
-                                class="block m-0 mx-auto text-base text-center primary-button w-max rounded-2xl px-7 max-md:rounded-lg ltr:ml-0 rtl:mr-0"
+                                class="block m-0 mx-auto text-base text-center primary-button w-max rounded-full px-7 bg-white !text-black border-none hover:scale-105 transition-transform"
                             >
                                 @lang('shop::app.components.layouts.header.desktop.bottom.sign-in')
                             </a>
 
                             <a
                                 href="{{ route('shop.customers.register.index') }}"
-                                class="block m-0 mx-auto text-base text-center border-2 secondary-button w-max rounded-2xl px-7 max-md:rounded-lg max-md:py-3 ltr:ml-0 rtl:mr-0"
+                                class="block m-0 mx-auto text-base text-center secondary-button w-max rounded-full px-7 bg-transparent !text-white border-white/20 hover:border-white hover:scale-105 transition-transform"
                             >
                                 @lang('shop::app.components.layouts.header.desktop.bottom.sign-up')
                             </a>
@@ -182,32 +142,32 @@
 
                 <!-- Customers Dropdown -->
                 @auth('customer')
-                    <x-slot:content class="!p-0">
+                    <x-slot:content class="!p-0 bg-spotify-card border border-white/10 shadow-2xl">
                         <div class="grid gap-2.5 p-5 pb-0">
-                            <p class="text-xl font-dmserif" v-pre>
+                            <p class="text-xl font-dmserif text-white" v-pre>
                                 @lang('shop::app.components.layouts.header.desktop.bottom.welcome')’
                                 {{ auth()->guard('customer')->user()->first_name }}
                             </p>
 
-                            <p class="text-sm">
+                            <p class="text-sm text-spotify-text-gray">
                                 @lang('shop::app.components.layouts.header.desktop.bottom.dropdown-text')
                             </p>
                         </div>
 
-                        <p class="w-full mt-3 border border-zinc-200"></p>
+                        <p class="w-full mt-3 border border-white/5"></p>
 
                         <div class="mt-2.5 grid gap-1 pb-2.5">
                             {!! view_render_event('bagisto.shop.components.layouts.header.desktop.bottom.profile_dropdown.links.before') !!}
 
                             <a
-                                class="px-5 py-2 text-base cursor-pointer hover:bg-gray-100"
+                                class="px-5 py-2 text-base cursor-pointer text-spotify-text-gray hover:bg-spotify-hover hover:text-white"
                                 href="{{ route('shop.customers.account.profile.index') }}"
                             >
                                 @lang('shop::app.components.layouts.header.desktop.bottom.profile')
                             </a>
 
                             <a
-                                class="px-5 py-2 text-base cursor-pointer hover:bg-gray-100"
+                                class="px-5 py-2 text-base cursor-pointer text-spotify-text-gray hover:bg-spotify-hover hover:text-white"
                                 href="{{ route('shop.customers.account.orders.index') }}"
                             >
                                 @lang('shop::app.components.layouts.header.desktop.bottom.orders')
@@ -215,7 +175,7 @@
 
                             @if (core()->getConfigData('customer.settings.wishlist.wishlist_option'))
                                 <a
-                                    class="px-5 py-2 text-base cursor-pointer hover:bg-gray-100"
+                                    class="px-5 py-2 text-base cursor-pointer text-spotify-text-gray hover:bg-spotify-hover hover:text-white"
                                     href="{{ route('shop.customers.account.wishlist.index') }}"
                                 >
                                     @lang('shop::app.components.layouts.header.desktop.bottom.wishlist')
@@ -231,7 +191,7 @@
                                 />
 
                                 <a
-                                    class="px-5 py-2 text-base cursor-pointer hover:bg-gray-100"
+                                    class="px-5 py-2 text-base cursor-pointer text-spotify-text-gray hover:bg-spotify-hover hover:text-white border-t border-white/5 mt-1"
                                     href="{{ route('shop.customer.session.destroy') }}"
                                     onclick="event.preventDefault(); document.getElementById('customerLogout').submit();"
                                 >
@@ -261,17 +221,17 @@
             v-if="isLoading"
         >
             <span
-                class="w-20 h-6 rounded shimmer"
+                class="w-20 h-6 rounded shimmer-dark"
                 role="presentation"
             ></span>
 
             <span
-                class="w-20 h-6 rounded shimmer"
+                class="w-20 h-6 rounded shimmer-dark"
                 role="presentation"
             ></span>
 
             <span
-                class="w-20 h-6 rounded shimmer"
+                class="w-20 h-6 rounded shimmer-dark"
                 role="presentation"
             ></span>
         </div>

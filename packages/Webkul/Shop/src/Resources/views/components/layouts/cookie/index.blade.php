@@ -13,12 +13,12 @@
 
             @if (core()->getConfigData('general.gdpr.cookie.enabled'))
                 <div
-                    class="js-cookie-consent fixed z-[999] mx-4 box-border hidden min-h-5 overflow-hidden rounded bg-black/90 p-7"
+                    class="js-cookie-consent fixed z-[999] mx-4 box-border hidden min-h-5 overflow-hidden rounded-lg bg-spotify-card border border-white/10 shadow-2xl p-7"
                     :class="getPositionClasses(position)"
                 >
                     <div class="cookieTitle">
                         <span
-                            class="mb-1.5 block font-sans text-xl leading-5 text-white"
+                            class="mb-1.5 block font-sans text-xl font-bold leading-5 text-white"
                             v-pre
                         >
                             {{ core()->getConfigData('general.gdpr.cookie.static_block_identifier') }}
@@ -27,13 +27,13 @@
 
                     <div class="cookieDesc cookie-consent__message">
                         <p
-                            class="mt-2.5 block font-sans text-sm leading-5 text-white"
+                            class="mt-2.5 block font-sans text-sm leading-5 text-spotify-text-gray"
                             v-pre
                         >
                             {{ core()->getConfigData('general.gdpr.cookie.description') }}
 
                             <a
-                                class="text-white underline"
+                                class="text-white underline hover:text-spotify-green transition-colors"
                                 href="{{ url('page/privacy-policy') }}"
                             >
                                 @lang('shop::app.components.layouts.cookie.index.privacy-policy')
@@ -42,16 +42,16 @@
                     </div>
 
                     <div class="cookieButton">
-                        <div class="mt-2.5 flex gap-2">
+                        <div class="mt-4 flex gap-2">
                             <button
-                                class="box-border inline-block w-full cursor-pointer rounded bg-blue-500 px-6 py-4 text-center font-sans text-sm font-bold text-white transition-colors duration-300 ease-in-out hover:bg-blue-400 hover:text-white"
+                                class="box-border inline-block w-full cursor-pointer rounded-full bg-spotify-green px-6 py-3 text-center font-sans text-sm font-bold text-black transition-transform duration-300 ease-in-out hover:scale-105"
                                 @click="createCookie()"
                             >
                                 @lang('shop::app.components.layouts.cookie.index.accept')
                             </button>
 
                             <button
-                                class="box-border inline-block w-full cursor-pointer rounded bg-blue-500 px-6 py-4 text-center font-sans text-sm font-bold text-white transition-colors duration-300 ease-in-out hover:bg-blue-400 hover:text-white"
+                                class="box-border inline-block w-full cursor-pointer rounded-full bg-transparent border border-white/20 px-6 py-3 text-center font-sans text-sm font-bold text-white transition-transform duration-300 ease-in-out hover:scale-105 hover:border-white"
                                 @click="rejectCookie()"
                             >
                                 @lang('shop::app.components.layouts.cookie.index.reject')
@@ -59,7 +59,7 @@
                         </div>
 
                         <a
-                            class="mt-2.5 box-border inline-block w-full cursor-pointer rounded bg-blue-500 px-6 py-4 text-center font-sans text-sm font-bold text-white transition-colors duration-300 ease-in-out hover:bg-blue-400 hover:text-white"
+                            class="mt-2.5 box-border inline-block w-full cursor-pointer rounded-full bg-spotify-surface border border-white/5 px-6 py-3 text-center font-sans text-sm font-bold text-white transition-transform duration-300 ease-in-out hover:scale-105 hover:bg-spotify-hover"
                             href="{{ route('shop.customers.gdpr.cookie-consent') }}"
                         >
                             @lang('shop::app.components.layouts.cookie.index.learn-more-and-customize')
