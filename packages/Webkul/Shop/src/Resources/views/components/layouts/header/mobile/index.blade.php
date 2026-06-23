@@ -8,18 +8,11 @@
     $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlist_option');
 @endphp
 
-<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 shadow-sm lg:hidden">
+<div class="flex flex-wrap gap-4 px-4 py-3 lg:hidden">
     <div class="flex items-center justify-between w-full">
         <!-- Left Navigation -->
-        <div class="flex items-center gap-x-1.5">
-            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.before') !!}
-
-            <!-- Drawer -->
+        <div class="flex items-center gap-x-3">
             <v-mobile-drawer></v-mobile-drawer>
-
-            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.after') !!}
-
-            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.logo.before') !!}
 
             <a
                 href="{{ route('shop.home.index') }}"
@@ -29,174 +22,36 @@
                 <img
                     src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
                     alt="{{ config('app.name') }}"
-                    width="131"
-                    height="29"
+                    class="h-6 w-auto brightness-0 invert"
                 >
             </a>
-
-            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.logo.after') !!}
         </div>
 
         <!-- Right Navigation -->
-        <div>
-            <div class="flex items-center gap-x-5 max-md:gap-x-4">
-                {!! view_render_event('bagisto.shop.components.layouts.header.mobile.compare.before') !!}
+        <div class="flex items-center gap-x-4">
+            @if(core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
+                @include('shop::checkout.cart.mini-cart')
+            @endif
 
-                @if($showCompare)
-                    <a
-                        href="{{ route('shop.compare.index') }}"
-                        aria-label="@lang('shop::app.components.layouts.header.mobile.compare')"
-                    >
-                        <span class="text-2xl cursor-pointer icon-compare"></span>
-                    </a>
-                @endif
+            @guest('customer')
+                <a
+                    href="{{ route('shop.customer.session.create') }}"
+                    aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
+                >
+                    <span class="text-2xl cursor-pointer icon-users"></span>
+                </a>
+            @endguest
 
-                {!! view_render_event('bagisto.shop.components.layouts.header.mobile.compare.after') !!}
-
-                {!! view_render_event('bagisto.shop.components.layouts.header.mobile.mini_cart.before') !!}
-
-                @if(core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
-                    @include('shop::checkout.cart.mini-cart')
-                @endif
-
-                {!! view_render_event('bagisto.shop.components.layouts.header.mobile.mini_cart.after') !!}
-
-                <!-- For Large screens -->
-                <div class="max-md:hidden">
-                    <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()->direction === 'ltr' ? 'right' : 'left' }}">
-                        <x-slot:toggle>
-                            <span class="text-2xl cursor-pointer icon-users"></span>
-                            </x-slot>
-
-                            <!-- Guest Dropdown -->
-                            @guest('customer')
-                                <x-slot:content>
-                                    <div class="grid gap-2.5">
-                                        <p class="text-xl font-dmserif">
-                                            @lang('shop::app.components.layouts.header.mobile.welcome-guest')
-                                        </p>
-
-                                        <p class="text-sm">
-                                            @lang('shop::app.components.layouts.header.mobile.dropdown-text')
-                                        </p>
-                                    </div>
-
-                                    <p class="w-full mt-3 border border-zinc-200"></p>
-
-                                    {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.customers_action.before') !!}
-
-                                    <div class="flex gap-4 mt-6">
-                                        {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.sign_in_button.before') !!}
-
-                                    <a
-                                        href="{{ route('shop.customer.session.create') }}"
-                                        class="block py-4 m-0 mx-auto text-base font-medium text-center text-white cursor-pointer w-max rounded-2xl bg-navyBlue px-7 ltr:ml-0 rtl:mr-0"
-                                    >
-                                            @lang('shop::app.components.layouts.header.mobile.sign-in')
-                                        </a>
-
-                                    <a
-                                        href="{{ route('shop.customers.register.index') }}"
-                                        class="m-0 mx-auto block w-max cursor-pointer rounded-2xl border-2 border-navyBlue bg-white px-7 py-3.5 text-center text-base font-medium text-navyBlue ltr:ml-0 rtl:mr-0"
-                                    >
-                                            @lang('shop::app.components.layouts.header.mobile.sign-up')
-                                        </a>
-
-                                        {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.sign_in_button.after') !!}
-                                    </div>
-
-                                    {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.customers_action.after') !!}
-                                    </x-slot>
-                            @endguest
-
-                                <!-- Customers Dropdown -->
-                                @auth('customer')
-                                    <x-slot:content class="!p-0">
-                                        <div class="grid gap-2.5 p-5 pb-0">
-                                            <p class="text-xl font-dmserif" v-pre>
-                                        @lang('shop::app.components.layouts.header.mobile.welcome')’
-                                                {{ auth()->guard('customer')->user()->first_name }}
-                                            </p>
-
-                                            <p class="text-sm">
-                                                @lang('shop::app.components.layouts.header.mobile.dropdown-text')
-                                            </p>
-                                        </div>
-
-                                        <p class="w-full mt-3 border border-zinc-200"></p>
-
-                                        <div class="mt-2.5 grid gap-1 pb-2.5">
-                                            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.profile_dropdown.links.before') !!}
-
-                                    <a
-                                        class="px-5 py-2 text-base cursor-pointer"
-                                        href="{{ route('shop.customers.account.profile.index') }}"
-                                    >
-                                                @lang('shop::app.components.layouts.header.mobile.profile')
-                                            </a>
-
-                                    <a
-                                        class="px-5 py-2 text-base cursor-pointer"
-                                        href="{{ route('shop.customers.account.orders.index') }}"
-                                    >
-                                                @lang('shop::app.components.layouts.header.mobile.orders')
-                                            </a>
-
-                                            @if ($showWishlist)
-                                        <a
-                                            class="px-5 py-2 text-base cursor-pointer"
-                                            href="{{ route('shop.customers.account.wishlist.index') }}"
-                                        >
-                                                    @lang('shop::app.components.layouts.header.mobile.wishlist')
-                                                </a>
-                                            @endif
-
-                                            <!--Customers logout-->
-                                            @auth('customer')
-                                        <x-shop::form
-                                            method="DELETE"
-                                            action="{{ route('shop.customer.session.destroy') }}"
-                                            id="customerLogout"
-                                        />
-
-                                        <a
-                                            class="px-5 py-2 text-base cursor-pointer"
-                                                    href="{{ route('shop.customer.session.destroy') }}"
-                                            onclick="event.preventDefault(); document.getElementById('customerLogout').submit();"
-                                        >
-                                                    @lang('shop::app.components.layouts.header.mobile.logout')
-                                                </a>
-                                            @endauth
-
-                                            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.profile_dropdown.links.after') !!}
-                                        </div>
-                                        </x-slot>
-                                @endauth
-                    </x-shop::dropdown>
-                </div>
-
-                <!-- For Medium and small screen -->
-                <div class="md:hidden">
-                    @guest('customer')
-                        <a
-                            href="{{ route('shop.customer.session.create') }}"
-                            aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
-                        >
-                            <span class="text-2xl cursor-pointer icon-users"></span>
-                        </a>
-                    @endguest
-
-                    <!-- Customers Dropdown -->
-                    @auth('customer')
-                        <a
-                            href="{{ route('shop.customers.account.index') }}"
-                            aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
-                        >
-                            <span class="text-2xl cursor-pointer icon-users"></span>
-                        </a>
-                    @endauth
-                </div>
-            </div>
+            @auth('customer')
+                <a
+                    href="{{ route('shop.customers.account.index') }}"
+                    aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
+                >
+                    <div class="w-8 h-8 rounded-full bg-spotify-card flex items-center justify-center text-white border border-white/10">
+                        <span class="text-xs font-bold">{{ substr(auth()->guard('customer')->user()->first_name, 0, 1) }}</span>
+                    </div>
+                </a>
+            @endauth
         </div>
     </div>
 
