@@ -612,6 +612,17 @@ return [
                 'subscribe-newsletter' => 'Subscribe Newsletter',
                 'subscribe-stay-touch' => 'Subscribe to stay in touch.',
                 'whats-new' => 'What’s New',
+
+                'content' => [
+                    'company' => 'Company',
+                ],
+
+                'legal' => 'Legal',
+                'privacy-center' => 'Privacy Center',
+                'privacy-policy' => 'Privacy Policy',
+                'cookies' => 'Cookies',
+                'about-ads' => 'About Ads',
+                'accessibility' => 'Accessibility',
             ],
 
             'cookie' => [
@@ -833,6 +844,11 @@ return [
                         'no-slots-available' => 'No slots available',
                         'select-slot' => 'Select Slot',
                         'title' => 'Slot',
+                    ],
+
+                    'sidebar' => [
+                        'your-library' => 'Your Library',
+                        'category' => 'Category',
                     ],
                 ],
             ],

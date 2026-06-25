@@ -1,0 +1,58 @@
+[Thu Jun 25 20:50:22 2026] PHP 8.3.6 Development Server (http://localhost:8000) started
+[Thu Jun 25 20:54:38 2026] [::1]:41920 Accepted
+[Thu Jun 25 20:54:39 2026] [::1]:41920 [500]: GET /
+[Thu Jun 25 20:54:39 2026] [::1]:41920 Closing
+[Thu Jun 25 20:54:39 2026] [::1]:41930 Accepted
+[Thu Jun 25 20:54:39 2026] [::1]:41938 Accepted
+[Thu Jun 25 20:54:39 2026] [::1]:41930 [200]: GET /_debugbar/assets/stylesheets?v=1782420034
+[Thu Jun 25 20:54:39 2026] [::1]:41930 Closing
+[Thu Jun 25 20:54:39 2026] [::1]:41938 [200]: GET /_debugbar/assets/javascript?v=1782420034
+[Thu Jun 25 20:54:39 2026] [::1]:41938 Closing
+[Thu Jun 25 20:56:20 2026] [::1]:55518 Accepted
+[Thu Jun 25 20:56:20 2026] [::1]:55518 [500]: GET /
+[Thu Jun 25 20:56:20 2026] [::1]:55518 Closing
+[Thu Jun 25 20:56:20 2026] [::1]:55520 Accepted
+[Thu Jun 25 20:56:20 2026] [::1]:55536 Accepted
+[Thu Jun 25 20:56:20 2026] [::1]:55520 [200]: GET /_debugbar/assets/stylesheets?v=1782420034
+[Thu Jun 25 20:56:20 2026] [::1]:55520 Closing
+[Thu Jun 25 20:56:20 2026] [::1]:55536 [200]: GET /_debugbar/assets/javascript?v=1782420034
+[Thu Jun 25 20:56:20 2026] [::1]:55536 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36100 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36100 [200]: GET /
+[Thu Jun 25 20:59:22 2026] [::1]:36100 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36114 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36116 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36118 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36132 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36148 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36160 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36114 [200]: GET /themes/shop/default/build/assets/app-cXLR5ZHd.css
+[Thu Jun 25 20:59:22 2026] [::1]:36116 [200]: GET /themes/shop/default/build/assets/app-DsP8OK1c.css
+[Thu Jun 25 20:59:22 2026] [::1]:36114 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36118 [200]: GET /_debugbar/assets/stylesheets?v=1782420034
+[Thu Jun 25 20:59:22 2026] [::1]:36118 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36166 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36132 [200]: GET /themes/shop/default/build/assets/app-CUQuKlsm.js
+[Thu Jun 25 20:59:22 2026] [::1]:36148 [200]: GET /themes/shop/default/build/assets/vue-BnpSNG6q.js
+[Thu Jun 25 20:59:22 2026] [::1]:36160 [200]: GET /themes/shop/default/build/assets/vendor-DqIzTJ5W.js
+[Thu Jun 25 20:59:22 2026] [::1]:36166 [200]: GET /themes/shop/default/build/assets/veeValidate-CQ3PsFnP.js
+[Thu Jun 25 20:59:22 2026] [::1]:36116 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36148 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36160 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36166 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36132 Closing
+[Thu Jun 25 20:59:22 2026] [::1]:36168 Accepted
+[Thu Jun 25 20:59:22 2026] [::1]:36168 [200]: GET /_debugbar/assets/javascript?v=1782420034
+[Thu Jun 25 20:59:22 2026] [::1]:36168 Closing
+[Thu Jun 25 20:59:23 2026] [::1]:36180 Accepted
+[Thu Jun 25 20:59:23 2026] [::1]:36180 [200]: GET /themes/shop/default/build/assets/bagisto-shop-BHAKyv0r.woff
+[Thu Jun 25 20:59:23 2026] [::1]:36180 Closing
+[Thu Jun 25 20:59:23 2026] [::1]:36196 Accepted
+[Thu Jun 25 20:59:23 2026] [::1]:36196 [200]: GET /api/checkout/cart
+[Thu Jun 25 20:59:23 2026] [::1]:36196 Closing
+[Thu Jun 25 20:59:23 2026] [::1]:36206 Accepted
+[Thu Jun 25 20:59:23 2026] [::1]:36206 [200]: GET /themes/shop/default/build/assets/logo-CZWQQgOF.svg
+[Thu Jun 25 20:59:23 2026] [::1]:36206 Closing
+[Thu Jun 25 20:59:23 2026] [::1]:36208 Accepted
+[Thu Jun 25 20:59:23 2026] [::1]:36208 [200]: GET /_debugbar/open?op=get&id=01KW0993BYH5JXQJ6GB6G8E38B
+[Thu Jun 25 20:59:23 2026] [::1]:36208 Closing
