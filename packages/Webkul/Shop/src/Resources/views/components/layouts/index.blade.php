@@ -103,17 +103,12 @@
         </a>
 
         <!-- Built With Bagisto -->
-        <div id="app">
+        <div id="app" class="h-screen flex flex-col overflow-hidden">
             <!-- Flash Message Blade Component -->
             <x-shop::flash-group />
 
             <!-- Confirm Modal Blade Component -->
             <x-shop::modal.confirm />
-
-            <!-- Page Header Blade Component -->
-            @if ($hasHeader)
-                <x-shop::layouts.header />
-            @endif
 
             @if(
                 core()->getConfigData('general.gdpr.settings.enabled')
@@ -122,25 +117,83 @@
                 <x-shop::layouts.cookie />
             @endif
 
-            {!! view_render_event('bagisto.shop.layout.content.before') !!}
+            <div class="flex flex-1 overflow-hidden">
+                <!-- Sidebar -->
+                <x-shop::layouts.sidebar />
 
-            <!-- Page Content Blade Component -->
-            <main id="main" class="bg-white">
-                {{ $slot }}
-            </main>
+                <div class="flex-1 flex flex-col min-w-0 bg-spotify-black overflow-hidden relative">
+                    <!-- Page Header Blade Component -->
+                    @if ($hasHeader)
+                        <x-shop::layouts.header />
+                    @endif
 
-            {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                    {!! view_render_event('bagisto.shop.layout.content.before') !!}
 
+                    <!-- Page Content Blade Component -->
+                    <main id="main" class="flex-1 overflow-y-auto spotify-scroll bg-spotify-surface m-2 rounded-lg relative">
+                        {{ $slot }}
 
-            <!-- Page Services Blade Component -->
-            @if ($hasFeature)
-                <x-shop::layouts.services />
-            @endif
+                        <!-- Page Services Blade Component -->
+                        @if ($hasFeature)
+                            <x-shop::layouts.services />
+                        @endif
 
-            <!-- Page Footer Blade Component -->
-            @if ($hasFooter)
-                <x-shop::layouts.footer />
-            @endif
+                        <!-- Page Footer Blade Component -->
+                        @if ($hasFooter)
+                            <x-shop::layouts.footer />
+                        @endif
+                    </main>
+
+                    {!! view_render_event('bagisto.shop.layout.content.after') !!}
+                </div>
+            </div>
+
+            <!-- Playback Bar (Persistent Footer) -->
+            <div class="h-[90px] bg-spotify-black border-t border-white/5 flex items-center px-4">
+                <div class="flex items-center w-full justify-between">
+                    <!-- Product Info Placeholder -->
+                    <div class="flex items-center gap-4 w-[30%]">
+                        <div class="w-14 h-14 bg-spotify-card rounded-md shrink-0 flex items-center justify-center">
+                            <span class="icon-product text-2xl text-spotify-text-gray"></span>
+                        </div>
+                        <div class="flex flex-col overflow-hidden">
+                            <div class="h-4 w-32 bg-spotify-card rounded animate-pulse"></div>
+                            <div class="h-3 w-20 bg-spotify-card rounded mt-2 animate-pulse"></div>
+                        </div>
+                    </div>
+
+                    <!-- Media Controls Placeholder -->
+                    <div class="flex flex-col items-center gap-2 max-w-[40%] w-full">
+                        <div class="flex items-center gap-6">
+                            <span class="icon-compare text-spotify-text-gray hover:text-white cursor-pointer transition-colors"></span>
+                            <span class="icon-arrow-left-stylish text-spotify-text-gray hover:text-white cursor-pointer transition-colors"></span>
+                            <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
+                                <span class="icon-arrow-right text-spotify-black text-xs ml-0.5"></span>
+                            </div>
+                            <span class="icon-arrow-right-stylish text-spotify-text-gray hover:text-white cursor-pointer transition-colors"></span>
+                            <span class="icon-heart text-spotify-text-gray hover:text-white cursor-pointer transition-colors"></span>
+                        </div>
+                        <div class="w-full flex items-center gap-2">
+                            <span class="text-[10px] text-spotify-text-gray">0:00</span>
+                            <div class="flex-1 h-1 bg-spotify-hover rounded-full overflow-hidden">
+                                <div class="w-1/3 h-full bg-white hover:bg-spotify-green transition-colors"></div>
+                            </div>
+                            <span class="text-[10px] text-spotify-text-gray">3:45</span>
+                        </div>
+                    </div>
+
+                    <!-- Volume/Extra Placeholder -->
+                    <div class="flex items-center justify-end gap-3 w-[30%]">
+                        <span class="icon-listing text-spotify-text-gray hover:text-white cursor-pointer transition-colors"></span>
+                        <div class="flex items-center gap-2 w-32">
+                            <span class="icon-toast-info text-spotify-text-gray hover:text-white cursor-pointer transition-colors"></span>
+                            <div class="flex-1 h-1 bg-spotify-hover rounded-full">
+                                <div class="w-2/3 h-full bg-white hover:bg-spotify-green transition-colors"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         {!! view_render_event('bagisto.shop.layout.body.after') !!}
