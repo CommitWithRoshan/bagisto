@@ -1164,6 +1164,15 @@ return [
         ],
     ],
 
+    'sidebar' => [
+        'your-library'   => 'Your Library',
+        'category'       => 'Category',
+        'legal'          => 'Legal',
+        'privacy-center' => 'Privacy Center',
+        'privacy-policy' => 'Privacy Policy',
+        'cookies'        => 'Cookies',
+    ],
+
     'home' => [
         'contact' => [
             'about' => 'Jot us a note, and we’ll get back to you as quickly as possible',
