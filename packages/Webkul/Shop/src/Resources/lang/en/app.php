@@ -1,6 +1,13 @@
 <?php
 
 return [
+    'sidebar' => [
+        'home' => 'Home',
+        'search' => 'Search',
+        'your-library' => 'Your Library',
+        'category' => 'Category',
+    ],
+
     'customers' => [
         'forgot-password' => [
             'already-sent' => 'Already Password Reset Mail Sent.',
