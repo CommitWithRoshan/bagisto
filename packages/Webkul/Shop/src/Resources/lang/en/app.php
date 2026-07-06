@@ -545,6 +545,11 @@ return [
         ],
 
         'layouts' => [
+            'sidebar' => [
+                'category'     => 'Category',
+                'your-library' => 'Your Library',
+            ],
+
             'header' => [
                 'desktop' => [
                     'top' => [
