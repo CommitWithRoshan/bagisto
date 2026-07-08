@@ -1,17 +1,12 @@
-<!--
-    This code needs to be refactored to reduce the amount of PHP in the Blade
-    template as much as possible.
--->
 @php
     $showCompare = (bool) core()->getConfigData('catalog.products.settings.compare_option');
-
     $showWishlist = (bool) core()->getConfigData('customer.settings.wishlist.wishlist_option');
 @endphp
 
-<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 shadow-sm lg:hidden">
+<div class="flex flex-wrap gap-4 px-4 pt-6 pb-4 lg:hidden bg-spotify-black border-b border-white/5">
     <div class="flex items-center justify-between w-full">
         <!-- Left Navigation -->
-        <div class="flex items-center gap-x-1.5">
+        <div class="flex items-center gap-x-3">
             {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.before') !!}
 
             <!-- Drawer -->
@@ -29,8 +24,7 @@
                 <img
                     src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
                     alt="{{ config('app.name') }}"
-                    width="131"
-                    height="29"
+                    class="brightness-0 invert h-6"
                 >
             </a>
 
@@ -38,193 +32,77 @@
         </div>
 
         <!-- Right Navigation -->
-        <div>
-            <div class="flex items-center gap-x-5 max-md:gap-x-4">
-                {!! view_render_event('bagisto.shop.components.layouts.header.mobile.compare.before') !!}
+        <div class="flex items-center gap-x-4">
+            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.compare.before') !!}
 
-                @if($showCompare)
-                    <a
-                        href="{{ route('shop.compare.index') }}"
-                        aria-label="@lang('shop::app.components.layouts.header.mobile.compare')"
-                    >
-                        <span class="text-2xl cursor-pointer icon-compare"></span>
-                    </a>
-                @endif
+            @if($showCompare)
+                <a
+                    href="{{ route('shop.compare.index') }}"
+                    class="text-spotify-text-gray hover:text-white"
+                    aria-label="@lang('shop::app.components.layouts.header.mobile.compare')"
+                >
+                    <span class="text-xl cursor-pointer icon-compare"></span>
+                </a>
+            @endif
 
-                {!! view_render_event('bagisto.shop.components.layouts.header.mobile.compare.after') !!}
+            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.compare.after') !!}
 
-                {!! view_render_event('bagisto.shop.components.layouts.header.mobile.mini_cart.before') !!}
+            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.mini_cart.before') !!}
 
-                @if(core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
-                    @include('shop::checkout.cart.mini-cart')
-                @endif
+            @if(core()->getConfigData('sales.checkout.shopping_cart.cart_page'))
+                @include('shop::checkout.cart.mini-cart')
+            @endif
 
-                {!! view_render_event('bagisto.shop.components.layouts.header.mobile.mini_cart.after') !!}
+            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.mini_cart.after') !!}
 
-                <!-- For Large screens -->
-                <div class="max-md:hidden">
-                    <x-shop::dropdown position="bottom-{{ core()->getCurrentLocale()->direction === 'ltr' ? 'right' : 'left' }}">
-                        <x-slot:toggle>
-                            <span class="text-2xl cursor-pointer icon-users"></span>
-                            </x-slot>
+            <!-- User profile -->
+            @auth('customer')
+                <a
+                    href="{{ route('shop.customers.account.index') }}"
+                    class="w-8 h-8 flex items-center justify-center rounded-full bg-spotify-hover text-white overflow-hidden"
+                    aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
+                >
+                    @if (auth()->guard('customer')->user()->image)
+                        <img src="{{ auth()->guard('customer')->user()->image_url }}" alt="{{ auth()->guard('customer')->user()->first_name }}" class="w-full h-full object-cover">
+                    @else
+                        <span class="icon-users text-xl"></span>
+                    @endif
+                </a>
+            @endauth
 
-                            <!-- Guest Dropdown -->
-                            @guest('customer')
-                                <x-slot:content>
-                                    <div class="grid gap-2.5">
-                                        <p class="text-xl font-dmserif">
-                                            @lang('shop::app.components.layouts.header.mobile.welcome-guest')
-                                        </p>
-
-                                        <p class="text-sm">
-                                            @lang('shop::app.components.layouts.header.mobile.dropdown-text')
-                                        </p>
-                                    </div>
-
-                                    <p class="w-full mt-3 border border-zinc-200"></p>
-
-                                    {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.customers_action.before') !!}
-
-                                    <div class="flex gap-4 mt-6">
-                                        {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.sign_in_button.before') !!}
-
-                                    <a
-                                        href="{{ route('shop.customer.session.create') }}"
-                                        class="block py-4 m-0 mx-auto text-base font-medium text-center text-white cursor-pointer w-max rounded-2xl bg-navyBlue px-7 ltr:ml-0 rtl:mr-0"
-                                    >
-                                            @lang('shop::app.components.layouts.header.mobile.sign-in')
-                                        </a>
-
-                                    <a
-                                        href="{{ route('shop.customers.register.index') }}"
-                                        class="m-0 mx-auto block w-max cursor-pointer rounded-2xl border-2 border-navyBlue bg-white px-7 py-3.5 text-center text-base font-medium text-navyBlue ltr:ml-0 rtl:mr-0"
-                                    >
-                                            @lang('shop::app.components.layouts.header.mobile.sign-up')
-                                        </a>
-
-                                        {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.sign_in_button.after') !!}
-                                    </div>
-
-                                    {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.customers_action.after') !!}
-                                    </x-slot>
-                            @endguest
-
-                                <!-- Customers Dropdown -->
-                                @auth('customer')
-                                    <x-slot:content class="!p-0">
-                                        <div class="grid gap-2.5 p-5 pb-0">
-                                            <p class="text-xl font-dmserif" v-pre>
-                                        @lang('shop::app.components.layouts.header.mobile.welcome')’
-                                                {{ auth()->guard('customer')->user()->first_name }}
-                                            </p>
-
-                                            <p class="text-sm">
-                                                @lang('shop::app.components.layouts.header.mobile.dropdown-text')
-                                            </p>
-                                        </div>
-
-                                        <p class="w-full mt-3 border border-zinc-200"></p>
-
-                                        <div class="mt-2.5 grid gap-1 pb-2.5">
-                                            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.profile_dropdown.links.before') !!}
-
-                                    <a
-                                        class="px-5 py-2 text-base cursor-pointer"
-                                        href="{{ route('shop.customers.account.profile.index') }}"
-                                    >
-                                                @lang('shop::app.components.layouts.header.mobile.profile')
-                                            </a>
-
-                                    <a
-                                        class="px-5 py-2 text-base cursor-pointer"
-                                        href="{{ route('shop.customers.account.orders.index') }}"
-                                    >
-                                                @lang('shop::app.components.layouts.header.mobile.orders')
-                                            </a>
-
-                                            @if ($showWishlist)
-                                        <a
-                                            class="px-5 py-2 text-base cursor-pointer"
-                                            href="{{ route('shop.customers.account.wishlist.index') }}"
-                                        >
-                                                    @lang('shop::app.components.layouts.header.mobile.wishlist')
-                                                </a>
-                                            @endif
-
-                                            <!--Customers logout-->
-                                            @auth('customer')
-                                        <x-shop::form
-                                            method="DELETE"
-                                            action="{{ route('shop.customer.session.destroy') }}"
-                                            id="customerLogout"
-                                        />
-
-                                        <a
-                                            class="px-5 py-2 text-base cursor-pointer"
-                                                    href="{{ route('shop.customer.session.destroy') }}"
-                                            onclick="event.preventDefault(); document.getElementById('customerLogout').submit();"
-                                        >
-                                                    @lang('shop::app.components.layouts.header.mobile.logout')
-                                                </a>
-                                            @endauth
-
-                                            {!! view_render_event('bagisto.shop.components.layouts.header.mobile.index.profile_dropdown.links.after') !!}
-                                        </div>
-                                        </x-slot>
-                                @endauth
-                    </x-shop::dropdown>
-                </div>
-
-                <!-- For Medium and small screen -->
-                <div class="md:hidden">
-                    @guest('customer')
-                        <a
-                            href="{{ route('shop.customer.session.create') }}"
-                            aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
-                        >
-                            <span class="text-2xl cursor-pointer icon-users"></span>
-                        </a>
-                    @endguest
-
-                    <!-- Customers Dropdown -->
-                    @auth('customer')
-                        <a
-                            href="{{ route('shop.customers.account.index') }}"
-                            aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
-                        >
-                            <span class="text-2xl cursor-pointer icon-users"></span>
-                        </a>
-                    @endauth
-                </div>
-            </div>
+            @guest('customer')
+                <a
+                    href="{{ route('shop.customer.session.create') }}"
+                    class="text-spotify-text-gray hover:text-white"
+                    aria-label="@lang('shop::app.components.layouts.header.mobile.account')"
+                >
+                    <span class="icon-users text-xl"></span>
+                </a>
+            @endguest
         </div>
     </div>
 
     {!! view_render_event('bagisto.shop.components.layouts.header.mobile.search.before') !!}
 
-    <!-- Serach Catalog Form -->
+    <!-- Search Bar -->
     <form action="{{ route('shop.search.index') }}" class="flex items-center w-full">
-        <label
-            for="organic-search"
-            class="sr-only"
-        >
-            @lang('shop::app.components.layouts.header.mobile.search')
-        </label>
-
         <div class="relative w-full">
-            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-2xl max-md:text-xl max-sm:top-2.5 ltr:left-3 rtl:right-3"></div>
+            <div class="icon-search pointer-events-none absolute top-3 flex items-center text-xl text-spotify-text-gray ltr:left-3 rtl:right-3"></div>
 
             <input
                 type="text"
-                class="block w-full rounded-xl border border-['#E3E3E3'] px-11 py-3.5 text-sm font-medium text-gray-900 max-md:rounded-lg max-md:px-10 max-md:py-3 max-md:font-normal max-sm:text-xs"
+                class="block w-full rounded-full bg-spotify-card border border-white/5 px-10 py-2.5 text-sm font-medium text-white placeholder-spotify-text-gray outline-none focus:bg-spotify-hover transition-all"
                 name="query"
                 value="{{ request('query') }}"
                 placeholder="@lang('shop::app.components.layouts.header.mobile.search-text')"
+                aria-label="@lang('shop::app.components.layouts.header.mobile.search')"
                 required
             >
 
             @if (core()->getConfigData('catalog.products.settings.image_search'))
-                @include('shop::search.images.index')
+                <div class="absolute right-3 top-2.5">
+                    @include('shop::search.images.index')
+                </div>
             @endif
         </div>
     </form>
@@ -236,56 +114,50 @@
     <script type="text/x-template" id="v-mobile-drawer-template">
             <x-shop::drawer
                 position="left"
-                width="100%"
+                width="80%"
                 @close="onDrawerClose"
             >
                 <x-slot:toggle>
-                    <span class="text-2xl cursor-pointer icon-hamburger"></span>
+                    <span class="text-2xl cursor-pointer icon-hamburger text-spotify-text-gray"></span>
                 </x-slot>
 
-                <x-slot:header>
+                <x-slot:header class="!bg-spotify-surface border-b border-white/5">
                     <div class="flex items-center justify-between">
                         <a href="{{ route('shop.home.index') }}">
                             <img
                                 src="{{ core()->getCurrentChannel()->logo_url ?? bagisto_asset('images/logo.svg') }}"
                                 alt="{{ config('app.name') }}"
-                                width="131"
-                                height="29"
+                                class="brightness-0 invert h-6"
                             >
                         </a>
                     </div>
                 </x-slot>
 
-                <x-slot:content class="!p-0">
+                <x-slot:content class="!p-0 !bg-spotify-black">
                     <!-- Account Profile Hero Section -->
-                    <div class="p-4 border-b border-zinc-200">
-                        <div class="grid grid-cols-[auto_1fr] items-center gap-4 rounded-xl border border-zinc-200 p-2.5">
+                    <div class="p-4 border-b border-white/5">
+                        <div class="grid grid-cols-[auto_1fr] items-center gap-4 rounded-xl border border-white/5 p-3 bg-spotify-surface">
                             <div>
                                 <img
                                 src="{{ auth()->user()?->image_url ??  bagisto_asset('images/user-placeholder.png') }}"
-                                    class="h-[60px] w-[60px] rounded-full max-md:rounded-full"
+                                    class="h-[50px] w-[50px] rounded-full object-cover"
                                 >
                             </div>
 
                             @guest('customer')
                                 <a
                                     href="{{ route('shop.customer.session.create') }}"
-                                    class="flex text-base font-medium"
+                                    class="flex items-center text-base font-bold text-white"
                                 >
                                     @lang('shop::app.components.layouts.header.mobile.login')
-
-                                    <i class="icon-double-arrow text-2xl ltr:ml-2.5 rtl:mr-2.5"></i>
+                                    <i class="icon-double-arrow text-xl ltr:ml-2 rtl:mr-2"></i>
                                 </a>
                             @endguest
 
                             @auth('customer')
-                                <div
-                                    class="flex flex-col justify-between gap-2.5 max-md:gap-0"
-                                    v-pre
-                                >
-                                    <p class="text-2xl break-all font-mediums max-md:text-xl">Hello! {{ auth()->user()?->first_name }}</p>
-
-                                    <p class="no-underline text-zinc-500 max-md:text-sm">{{ auth()->user()?->email }}</p>
+                                <div class="flex flex-col overflow-hidden" v-pre>
+                                    <p class="text-lg font-bold text-white truncate">@lang('shop::app.components.layouts.header.mobile.welcome'), {{ auth()->user()?->first_name }}</p>
+                                    <p class="text-xs text-spotify-text-gray truncate">{{ auth()->user()?->email }}</p>
                                 </div>
                             @endauth
                         </div>
@@ -299,228 +171,103 @@
                     {!! view_render_event('bagisto.shop.components.layouts.header.mobile.drawer.categories.after') !!}
                 </x-slot>
 
-                <x-slot:footer>
+                <x-slot:footer class="!bg-spotify-surface border-t border-white/5">
                     <!-- Localization & Currency Section -->
-                @if(core()->getCurrentChannel()->locales()->count() > 1 || core()->getCurrentChannel()->currencies()->count() > 1 )
-                                    <div class="fixed bottom-0 z-10 grid w-full max-w-full grid-cols-[1fr_auto_1fr] items-center justify-items-center border-t border-zinc-200 bg-white px-5 ltr:left-0 rtl:right-0">
-                                        <!-- Filter Drawer -->
-                                        <x-shop::drawer
-                                            position="bottom"
-                                            width="100%"
-                                        >
-                                            <!-- Drawer Toggler -->
-                                            <x-slot:toggle>
-                                                <div
-                                                    class="flex cursor-pointer items-center gap-x-2.5 px-2.5 py-3.5 text-lg font-medium uppercase max-md:py-3 max-sm:text-base"
-                                                    role="button"
-                                                    v-pre
-                                                >
-                                                    {{ core()->getCurrentCurrency()->symbol . ' ' . core()->getCurrentCurrencyCode() }}
-                                                </div>
-                                            </x-slot>
-
-                                            <!-- Drawer Header -->
-                                            <x-slot:header>
-                                                <div class="flex items-center justify-between">
-                                                    <p class="text-lg font-semibold">
-                                                        @lang('shop::app.components.layouts.header.mobile.currencies')
-                                                    </p>
-                                                </div>
-                                            </x-slot>
-
-                                            <!-- Drawer Content -->
-                                            <x-slot:content class="!px-0">
-                                                <div
-                                                    class="overflow-auto"
-                                                    :style="{ height: getCurrentScreenHeight }"
-                                                >
-                                                    <v-currency-switcher></v-currency-switcher>
-                                                </div>
-                                            </x-slot>
-                                        </x-shop::drawer>
-
-                                        <!-- Seperator -->
-                                        <span class="h-5 w-0.5 bg-zinc-200"></span>
-
-                                        <!-- Sort Drawer -->
-                                        <x-shop::drawer
-                                            position="bottom"
-                                            width="100%"
-                                        >
-                                            <!-- Drawer Toggler -->
-                                            <x-slot:toggle>
-                                                <div
-                                                    class="flex cursor-pointer items-center gap-x-2.5 px-2.5 py-3.5 text-lg font-medium uppercase max-md:py-3 max-sm:text-base"
-                                                    role="button"
-                                                    v-pre
-                                                >
-                                                    <img
-                                        src="{{ ! empty(core()->getCurrentLocale()->logo_url)
-                        ? core()->getCurrentLocale()->logo_url
-                        : bagisto_asset('images/default-language.svg')
-                                                            }}"
-                                                        class="h-full"
-                                                        alt="Default locale"
-                                                        width="24"
-                                                        height="16"
-                                                    />
-
-                                                    {{ core()->getCurrentChannel()->locales()->orderBy('name')->where('code', app()->getLocale())->value('name') }}
-                                                </div>
-                                            </x-slot>
-
-                                            <!-- Drawer Header -->
-                                            <x-slot:header>
-                                                <div class="flex items-center justify-between">
-                                                    <p class="text-lg font-semibold">
-                                                        @lang('shop::app.components.layouts.header.mobile.locales')
-                                                    </p>
-                                                </div>
-                                            </x-slot>
-
-                                            <!-- Drawer Content -->
-                                            <x-slot:content class="!px-0">
-                                                <div
-                                                    class="overflow-auto"
-                                                    :style="{ height: getCurrentScreenHeight }"
-                                                >
-                                                    <v-locale-switcher></v-locale-switcher>
-                                                </div>
-                                            </x-slot>
-                                        </x-shop::drawer>
+                    @if(core()->getCurrentChannel()->locales()->count() > 1 || core()->getCurrentChannel()->currencies()->count() > 1 )
+                        <div class="flex items-center justify-around py-3">
+                            <!-- Currency -->
+                            <x-shop::drawer position="bottom" width="100%">
+                                <x-slot:toggle>
+                                    <div class="text-xs font-bold text-spotify-text-gray uppercase tracking-widest px-4 py-2 hover:text-white transition-colors" role="button">
+                                        {{ core()->getCurrentCurrencyCode() }}
                                     </div>
+                                </x-slot>
+                                <x-slot:header class="!bg-spotify-hover border-b border-white/5">
+                                    <p class="text-sm font-bold text-white uppercase tracking-widest">@lang('shop::app.components.layouts.header.mobile.currencies')</p>
+                                </x-slot>
+                                <x-slot:content class="!p-0 !bg-spotify-hover">
+                                    <v-currency-switcher></v-currency-switcher>
+                                </x-slot>
+                            </x-shop::drawer>
+
+                            <span class="h-4 w-px bg-white/10"></span>
+
+                            <!-- Locale -->
+                            <x-shop::drawer position="bottom" width="100%">
+                                <x-slot:toggle>
+                                    <div class="text-xs font-bold text-spotify-text-gray uppercase tracking-widest px-4 py-2 hover:text-white transition-colors flex items-center gap-2" role="button">
+                                        <img src="{{ ! empty(core()->getCurrentLocale()->logo_url) ? core()->getCurrentLocale()->logo_url : bagisto_asset('images/default-language.svg') }}" class="w-4 h-3 rounded-sm" />
+                                        {{ core()->getCurrentLocaleCode() }}
+                                    </div>
+                                </x-slot>
+                                <x-slot:header class="!bg-spotify-hover border-b border-white/5">
+                                    <p class="text-sm font-bold text-white uppercase tracking-widest">@lang('shop::app.components.layouts.header.mobile.locales')</p>
+                                </x-slot>
+                                <x-slot:content class="!p-0 !bg-spotify-hover">
+                                    <v-locale-switcher></v-locale-switcher>
+                                </x-slot>
+                            </x-shop::drawer>
+                        </div>
                     @endif
                 </x-slot>
             </x-shop::drawer>
         </script>
 
-    <script
-        type="text/x-template"
-        id="v-mobile-category-template"
-    >
-            <!-- Wrapper with transition effects -->
-    <div class="relative h-full overflow-hidden">
-        <!-- Sliding container -->
-            <div
-                class="flex h-full transition-transform duration-300"
-                :class="{
-                        'ltr:translate-x-0 rtl:translate-x-0': currentViewLevel !== 'third',
-                        'ltr:-translate-x-full rtl:translate-x-full': currentViewLevel === 'third'
-                }"
-            >
-            <!-- First level view -->
-            <div class="flex-shrink-0 w-full h-full px-6 overflow-auto">
-                <div class="py-4">
-                        <div
-                            v-for="category in categories"
-                            :key="category.id"
-                            :class="{'mb-2': category.children && category.children.length}"
-                        >
-                        <div class="flex items-center justify-between py-2 transition-colors duration-200 cursor-pointer">
-                            <a :href="category.url" class="text-base font-medium text-black">
-                                @{{ category.name }}
-                            </a>
-                        </div>
-
-                        <!-- Second Level Categories -->
-                            <div v-if="category.children && category.children.length" >
-                                <div
-                                    v-for="secondLevelCategory in category.children"
-                                    :key="secondLevelCategory.id"
-                                >
-                                    <div
-                                        class="flex items-center justify-between py-2 transition-colors duration-200 cursor-pointer"
-                                        @click="showThirdLevel(secondLevelCategory, category, $event)"
-                                    >
-                                    <a :href="secondLevelCategory.url" class="text-sm font-normal">
-                                        @{{ secondLevelCategory.name }}
-                                    </a>
-
-                                        <span
-                                            v-if="secondLevelCategory.children && secondLevelCategory.children.length"
-                                            class="icon-arrow-right rtl:icon-arrow-left"
-                                        ></span>
-                                </div>
+    <script type="text/x-template" id="v-mobile-category-template">
+        <div class="relative h-full overflow-hidden bg-spotify-black">
+            <div class="flex h-full transition-transform duration-300" :class="{'ltr:translate-x-0 rtl:translate-x-0': currentViewLevel !== 'third', 'ltr:-translate-x-full rtl:translate-x-full': currentViewLevel === 'third'}">
+                <!-- First level view -->
+                <div class="flex-shrink-0 w-full h-full px-4 overflow-auto">
+                    <div class="py-2">
+                        <div v-for="category in categories" :key="category.id" class="mb-1">
+                            <div class="flex items-center justify-between py-3 px-2 rounded-md hover:bg-spotify-hover transition-colors">
+                                <a :href="category.url" class="text-sm font-bold text-white">@{{ category.name }}</a>
+                                <span v-if="category.children && category.children.length" class="icon-arrow-right text-spotify-text-gray" @click.stop="showThirdLevel(category, null, $event)"></span>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Third level view -->
-                <div
-                    class="flex-shrink-0 w-full h-full"
-                    v-if="currentViewLevel === 'third'"
-                >
-                <div class="px-6 py-4 border-b border-gray-200">
-                        <button
-                            @click="goBackToMainView"
-                            class="flex items-center justify-center gap-2 focus:outline-none"
-                            aria-label="Go back"
-                        >
-                        <span class="text-lg icon-arrow-left rtl:icon-arrow-right"></span>
-                        <div class="text-base font-medium text-black">
+                <!-- Sub-level view (Mocking for simplicity) -->
+                <div class="flex-shrink-0 w-full h-full bg-spotify-black" v-if="currentViewLevel === 'third'">
+                    <div class="px-4 py-3 border-b border-white/5 bg-spotify-surface">
+                        <button @click="goBackToMainView" class="flex items-center gap-2 text-white font-bold text-sm">
+                            <span class="icon-arrow-left"></span>
                             @lang('shop::app.components.layouts.header.mobile.back-button')
+                        </button>
+                    </div>
+                    <div class="px-4 py-2 overflow-auto">
+                        <div v-for="child in currentSecondLevelCategory?.children" :key="child.id" class="py-3 px-2 rounded-md hover:bg-spotify-hover transition-colors">
+                            <a :href="child.url" class="text-sm font-bold text-white">@{{ child.name }}</a>
                         </div>
-                    </button>
-                </div>
-
-                <!-- Third Level Content -->
-                <div class="px-6 py-4">
-                        <div
-                            v-for="thirdLevelCategory in currentSecondLevelCategory?.children"
-                            :key="thirdLevelCategory.id"
-                            class="mb-2"
-                        >
-                            <a
-                                :href="thirdLevelCategory.url"
-                                class="block py-2 text-sm transition-colors duration-200"
-                            >
-                            @{{ thirdLevelCategory.name }}
-                        </a>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
     </script>
 
     <script type="module">
         app.component('v-mobile-category', {
             template: '#v-mobile-category-template',
-
             data() {
                 return  {
                     categories: [],
                     currentViewLevel: 'main',
                     currentSecondLevelCategory: null,
-                    currentParentCategory: null
                 }
             },
-
             mounted() {
                 this.initCategories();
             },
-
-            computed: {
-                getCurrentScreenHeight() {
-                    return window.innerHeight - (window.innerWidth < 920 ? 61 : 0) + 'px';
-                },
-            },
-
             methods: {
                 initCategories() {
                     try {
                         const stored = localStorage.getItem('categories');
-
                         if (stored) {
                             this.categories = JSON.parse(stored);
-                            this.isLoading = false;
                             return;
                         }
-
                     } catch (e) {}
-
                     this.getCategories();
                 },
                 getCategories() {
@@ -528,25 +275,12 @@
                         .then(response => {
                             this.categories = response.data.data;
                             localStorage.setItem('categories', JSON.stringify(this.categories));
-                        })
-                        .catch(error => {
-                            console.log(error);
                         });
                 },
-
-                showThirdLevel(secondLevelCategory, parentCategory, event) {
-                    if (secondLevelCategory.children && secondLevelCategory.children.length) {
-                        this.currentSecondLevelCategory = secondLevelCategory;
-                        this.currentParentCategory = parentCategory;
-                        this.currentViewLevel = 'third';
-
-                        if (event) {
-                            event.preventDefault();
-                            event.stopPropagation();
-                        }
-                    }
+                showThirdLevel(category, parent, event) {
+                    this.currentSecondLevelCategory = category;
+                    this.currentViewLevel = 'third';
                 },
-
                 goBackToMainView() {
                     this.currentViewLevel = 'main';
                 }
@@ -555,7 +289,6 @@
 
         app.component('v-mobile-drawer', {
             template: '#v-mobile-drawer-template',
-
             methods: {
                 onDrawerClose() {
                     this.$refs.mobileCategory.currentViewLevel = 'main';
