@@ -1236,6 +1236,11 @@ return [
         'reviews' => 'Reviews',
         'rma' => 'RMA',
         'wishlist' => 'Wishlist',
+
+        'sidebar' => [
+            'your-library' => 'Your Library',
+            'category'     => 'Category',
+        ],
     ],
 
     'subscription' => [
